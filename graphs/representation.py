@@ -1,4 +1,26 @@
-"""Examples of various graph representations."""
+"""Convert a character grid into adjacency list and matrix representations.
+
+How it works:
+    Parses a newline-delimited string into a 2D character grid, then builds
+    an adjacency list (mapping each passable cell to its neighboring cells)
+    and an adjacency matrix (an N x N 0/1 table indexed by cell order),
+    printing each structure with Rich.
+
+Invariant / assumptions:
+    - Non-empty rows in the input grid are rectangular (same column count).
+    - Coordinates are (row, col) tuples with (0, 0) at the top-left.
+    - Orthogonal neighbors use 4-way cardinal movement (up, down, left, right).
+
+Failure modes / edge cases:
+    - Empty input or all-blocked cells produce empty structures cleanly.
+    - Duplicate cell labels (such as repeated "." or "#") would collide if
+      used directly as dict keys, so (row, col) coordinates are used as keys.
+
+Adapting:
+    - Add diagonal offsets to CARDINAL_DELTAS if 8-way movement is needed.
+    - Store edge weights (int or float) instead of 1 in the matrix for
+      weighted grids.
+"""
 
 from collections.abc import Hashable, Sequence
 

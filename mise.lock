@@ -56,10 +56,10 @@ backend = "npm:markdownlint-cli2"
 specifiers = ["0.24.2"]
 
 [[tools."pypi:validate-pyproject"]]
-version = "0.25"
+version = "0.27"
 backend = "pypi:validate-pyproject"
-specifiers = ["0.25"]
-uv = { path = ".mise/locks/pypi-validate-pyproject/0.25~4f614bae", digest = "sha256:255a03f839f3a0b388b9b7b8db547a9b8c0e169c8c0c4699a4e6612ef64b7de9" }
+specifiers = ["0.27"]
+uv = { path = ".mise/locks/pypi-validate-pyproject/0.27~4f614bae", digest = "sha256:0459d1d191b785040d42f56c4d938d57a0c2f6b2dd6b94c67321a3d17c224ffd" }
 
 [tools."pypi:validate-pyproject".options]
 extras = "all,store"

@@ -55,6 +55,15 @@ aube = { path = ".mise/locks/npm-markdownlint-cli2/0.24.2", digest = "sha256:ded
 backend = "npm:markdownlint-cli2"
 specifiers = ["0.24.2"]
 
+[[tools."pypi:validate-pyproject"]]
+version = "0.25"
+backend = "pypi:validate-pyproject"
+specifiers = ["0.25"]
+uv = { path = ".mise/locks/pypi-validate-pyproject/0.25~4f614bae", digest = "sha256:255a03f839f3a0b388b9b7b8db547a9b8c0e169c8c0c4699a4e6612ef64b7de9" }
+
+[tools."pypi:validate-pyproject".options]
+extras = "all,store"
+
 [[tools.python]]
 version = "3.15.3"
 backend = "core:python"

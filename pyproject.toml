@@ -9,9 +9,9 @@ line-length = 79
 indent-width = 4
 target-version = "py315"
 preview = true
-explicit-preview-rules = true
 
 [tool.ruff.lint]
+explicit-preview-rules = true
 select = ["ALL", "DOC"]
 ignore = [
   "COM812", # conflicts with formatter
@@ -35,7 +35,7 @@ max-line-length = 79
 [tool.ruff.lint.flake8-annotations]
 mypy-init-return = true
 allow-star-arg-any = true
-suppress-non-returning = false
+suppress-none-returning = false
 
 [tool.ruff.lint.flake8-quotes]
 inline-quotes = "double"
@@ -44,7 +44,7 @@ docstring-quotes = "double"
 [tool.ruff.lint.isort]
 combine-as-imports = true
 
-[rool.ruff.lint.pylint]
+[tool.ruff.lint.pylint]
 max-args = 6
 
 [tool.ruff.lint.per-file-ignores]

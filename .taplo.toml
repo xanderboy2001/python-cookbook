@@ -1,0 +1,5 @@
+[[rule]]
+include = ["mise.toml", "mise.local.toml"]
+
+[schema]
+path = "https://mise.jdx.dev/schema/mise.json"

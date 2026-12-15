@@ -1,0 +1,67 @@
+[project]
+name = "python-cookbook"
+version = "0.0.0"
+requires-python = ">=3.15"
+dependencies = []
+
+[tool.ruff]
+line-length = 79
+indent-width = 4
+target-version = "py315"
+preview = true
+explicit-preview-rules = true
+
+[tool.ruff.lint]
+select = ["ALL", "DOC"]
+ignore = [
+  "COM812", # conflicts with formatter
+  "CPY001", # we don't need copyright on every file
+  "ISC001", # conflicts with formatter
+  "T201",   # let me use print statements
+  "T203",   # let me use pprint statements
+  # Project-specific
+  "INP001",  # flat topic dirs are intentionally not packages
+  "PLR2004", # magic vlaues are fine in demos
+  "S101",    # assert is fine for demo sanity checks
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.pycodestyle]
+max-doc-length = 79
+max-line-length = 79
+
+[tool.ruff.lint.flake8-annotations]
+mypy-init-return = true
+allow-star-arg-any = true
+suppress-non-returning = false
+
+[tool.ruff.lint.flake8-quotes]
+inline-quotes = "double"
+docstring-quotes = "double"
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+
+[rool.ruff.lint.pylint]
+max-args = 6
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests**" = ["S101", "D", "ANN", "PLR2004", "DOC"]
+"**/test_*.py" = ["S101", "D", "ANN", "PLR2004", "DOC"]
+"**/conftest.py" = ["D", "ANN", "DOC"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+skip-magic-trailing-comma = false
+docstring-code-format = true
+docstring-code-line-length = "dynamic"
+
+[tool.ty.environment]
+python-version = "3.15"
+
+[tool.ty.terminal]
+error-on-warning = true

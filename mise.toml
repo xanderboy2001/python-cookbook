@@ -1,0 +1,70 @@
+min_version = "2026.1.0"
+
+[tools]
+python = "3.15"
+uv = "latest"
+ruff = "latest"
+ty = "latest"
+lefthook = "latest"
+"npm:markdownlint-cli2" = "latest"
+
+[env]
+'_'.python.venv = { path = ".venv", create = true }
+
+[tasks.setup]
+description = "Install git hooks"
+run = "lefthook install"
+
+[tasks.fmt]
+description = "Format Python and auto-fix lint"
+run = ["ruff format .", "ruff check --fix ."]
+
+[tasks."lint:py"]
+description = "Ruff format check + lint"
+run = ["ruff format --check .", "ruff check ."]
+
+[tasks.typecheck]
+description = "Type check with ty"
+run = "ty check"
+
+[tasks."lint:md"]
+description = "lint markdown"
+run = "markdownlint-cli2"
+
+[tasks."fix:md"]
+description = "Auto-fix markdown"
+run = "markdownlint-cli2 --fix"
+
+[tasks.doctest]
+description = "Run doctests in every module"
+run = '''
+set -euo pipefail
+git ls-files '*.py' | while read -r f; do python -m doctest "$f"; done
+'''
+
+[tasks.demo]
+description = "Run every file's __main__ demo as a smoke test"
+run = '''
+set -euo pipefail
+git ls-files '*.py' | grep -v '^_template/' | while read -r f; do
+  echo "==> $f"
+  python "$f" > /dev/null
+done
+'''
+
+[tasks.check]
+description = "Everything CI runs"
+depends = ["lint:py", "typecheck", "lint:md", "doctest", "demo"]
+
+[tasks.new]
+description = "Scaffold new algorithm file from the template"
+usage = '''
+arg "<topic>" help="Topic directory, e.g. graphs"
+arg "<name>" help="File name without .py, e.g. bfs_grid"
+'''
+run = '''
+set -euo pipefail
+mkdir -p "${usage_topic}"
+cp _template/algorithm.py "${usage_topic}/${usage_name}.py"
+echo "Created ${usage_topic}/${usage_name}.py"
+'''

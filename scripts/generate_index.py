@@ -1,4 +1,4 @@
-"""Generate INDEX.md from module docstrings.
+"""Generate INDEX.md from module and function docstrings.
 
 Usage:
     uv run scripts/generate_index.py            # write INDEX.md
@@ -7,12 +7,24 @@ Usage:
 
 import ast
 import sys
+import textwrap
 from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 INDEX = ROOT / "INDEX.md"
 EXCLUDED_DIRS = {"_template", "scripts", "docs"}
+EXCLUDED_FUNCS = {"main"}
+MAX_SUMMARY_LEN = 64
+
+
+@dataclass(frozen=True, slots=True)
+class FuncEntry:
+    """One documented function within a module."""
+
+    name: str
+    lineno: int
+    summary: str
 
 
 @dataclass(frozen=True, slots=True)
@@ -22,6 +34,7 @@ class Entry:
     topic: str
     path: Path
     summary: str
+    functions: tuple[FuncEntry, ...]
 
 
 def topic_files() -> list[Path]:
@@ -36,6 +49,46 @@ def topic_files() -> list[Path]:
         if not p.parent.name.startswith((".", "_"))
         and p.parent.name not in EXCLUDED_DIRS
     )
+
+
+def summarize(doc: str | None, width: int = MAX_SUMMARY_LEN) -> str:
+    """Extract and truncate the first line of a docstring.
+
+    Args:
+        doc: Raw docstring text, if present.
+        width: Maximum character width before truncating with ellipsis.
+
+    Returns:
+        Single-line truncated summary, or a placeholder when absent.
+    """
+    if doc is None:
+        return "(no description)"
+    first_line = doc.splitlines()[0].strip()
+    return textwrap.shorten(first_line, width=width, placeholder="...")
+
+
+def parse_functions(tree: ast.Module) -> tuple[FuncEntry, ...]:
+    """Extract top-level public functions and line numbers from an AST.
+
+    Args:
+        tree: Parsed module AST.
+
+    Returns:
+        Tuple of function entries in source definition order.
+    """
+    funcs: list[FuncEntry] = []
+    for node in tree.body:
+        if not isinstance(node, ast.FunctionDef):
+            continue
+        if node.name.startswith("_") or node.name in EXCLUDED_FUNCS:
+            continue
+        func_doc = ast.get_docstring(node)
+        funcs.append(
+            FuncEntry(
+                name=node.name, lineno=node.lineno, summary=summarize(func_doc)
+            )
+        )
+    return tuple(funcs)
 
 
 def parse_entry(path: Path) -> Entry:
@@ -59,6 +112,7 @@ def parse_entry(path: Path) -> Entry:
         topic=path.parent.name,
         path=path.relative_to(ROOT),
         summary=doc.splitlines()[0].strip(),
+        functions=parse_functions(tree),
     )
 
 
@@ -96,11 +150,20 @@ def render(entries: list[Entry]) -> str:
             "| File | Summary |",
             "| --- | --- |",
         ]
-        lines += [
-            f"| [{e.path.name}]({e.path.as_posix()}) | {cell(e.summary)} |"
-            for e in entries
-            if e.topic == topic
-        ]
+        for entry in entries:
+            if entry.topic != topic:
+                continue
+            rel = entry.path.as_posix()
+            lines.append(
+                f"| **[{entry.path.name}]({rel})** | {cell(entry.summary)} |"
+            )
+            for fn in entry.functions:
+                label = f"`{fn.name}()`"
+                target = f"{rel}#L{fn.lineno}"
+                lines.append(
+                    f"| &nbsp;&nbsp;↳ [{label}]({target}) "
+                    f"| {cell(fn.summary)} |"
+                )
         lines.append("")
     return "\n".join(lines)
 

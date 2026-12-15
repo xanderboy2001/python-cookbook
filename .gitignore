@@ -1,4 +1,5 @@
-mise.local.toml
+# Mise
+mise.local*
 
 
 # Byte-compiled / optimized / DLL files

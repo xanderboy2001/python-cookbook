@@ -24,7 +24,10 @@ Example:
     [1, 2, 3]
 """
 
-lazy from collections.abc import Sequence
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
 
 
 def solve[T: (int, float, str)](items: Sequence[T]) -> list[T]:

@@ -12,7 +12,7 @@ lefthook = "2.3.3"
 "npm:markdownlint-cli2" = "0.24.2"
 
 [tools."pypi:validate-pyproject"]
-version = "0.25"
+version = "0.27"
 extras = "all,store"
 
 [env]

@@ -22,6 +22,7 @@ extras = "all,store"
 [env]
 PYTHONPATH = "."
 '_'.python.venv = { path = ".venv", create = true }
+COOKBOOK_LOG = "info"
 
 [hooks]
 enter = "uv sync --quiet"

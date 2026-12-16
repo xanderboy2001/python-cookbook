@@ -44,18 +44,22 @@ run = ["ruff format .", "ruff check --fix ."]
 
 [tasks."lint:pyproject"]
 description = "Validate pyproject.toml against its schemas"
+sources = ["pyproject.toml"]
 run = "validate-pyproject pyproject.toml"
 
 [tasks."lint:py"]
 description = "Ruff format check + lint"
+sources = ["pyproject.toml", "**/*.py"]
 run = ["ruff format --check .", "ruff check ."]
 
 [tasks.typecheck]
+sources = ["pyproject.toml", "uv.lock", "**/*.py"]
 description = "Type check with ty"
 run = "ty check"
 
 [tasks."lint:md"]
 description = "lint markdown"
+sources = [".markdownlint-cli2.yaml", "**/*.md"]
 run = "markdownlint-cli2"
 
 [tasks."fix:md"]
@@ -64,20 +68,25 @@ run = "markdownlint-cli2 --fix"
 
 [tasks.doctest]
 description = "Run doctests in every module"
+sources = ["**/*.py"]
 run = '''
 set -euo pipefail
 git ls-files '*.py' | while read -r f; do python -m doctest "$f"; done
 '''
 
 [tasks.index]
+sources = ["scripts/generate_index.py", "**/*.py"]
+outputs = ["INDEX.md"]
 description = "Regenerate INDEX.md from module docstrings."
 run = "uv run scripts/generate_index.py"
 
 [tasks."index:check"]
+sources = ["scripts/generate_index.py", "**/*.py", "INDEX.md"]
 description = "Fail if INDEX.md is stale"
 run = "uv run scripts/generate_index.py --check"
 
 [tasks.demo]
+sources = ["pyproject.toml", "uv.lock", "**/*.py"]
 description = "Run every file's __main__ demo as a smoke test"
 run = '''
 set -euo pipefail

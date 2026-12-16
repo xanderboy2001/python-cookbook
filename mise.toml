@@ -108,7 +108,7 @@ run = '''
 set -euo pipefail
 git ls-files '*.py' | grep -Ev '(^|/)_[^/]*\.py$' | while read -r f; do
   echo "==> $f"
-  python "$f" > /dev/null
+  COOKBOOK_LOG=off python "$f" > /dev/null
 done
 '''
 

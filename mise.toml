@@ -106,7 +106,7 @@ sources = ["pyproject.toml", "uv.lock", "**/*.py"]
 description = "Run every file's __main__ demo as a smoke test"
 run = '''
 set -euo pipefail
-git ls-files '*.py' | grep -Ev '^(_template|scripts)/' | while read -r f; do
+git ls-files '*.py' | grep -Ev '(^|/)_[^/]*\.py$' | while read -r f; do
   echo "==> $f"
   python "$f" > /dev/null
 done

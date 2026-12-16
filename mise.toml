@@ -18,6 +18,22 @@ extras = "all,store"
 [env]
 '_'.python.venv = { path = ".venv", create = true }
 
+[hooks]
+enter = "uv sync --quiet"
+postinstall = "uv sync --quiet"
+
+[[watch_files]]
+patterns = ["pyproject.toml"]
+run = "validate-pyproject pyproject.toml && uv sync --quiet"
+
+[[watch_files]]
+patterns = ["uv.lock"]
+run = "uv sync --quiet"
+
+[[watch_files]]
+patterns = [".markdownlint-cli2.yaml", "**/*.md"]
+run = "markdownlint-cli2"
+
 [tasks.setup]
 description = "Install git hooks"
 run = "lefthook install"

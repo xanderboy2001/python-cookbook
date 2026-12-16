@@ -144,8 +144,8 @@ echo "Created ${usage_topic}/${usage_name}.py"
 description = "Run a script with a configurable CODEBOOK_LOG level"
 usage = '''
 arg "<script>" help="Path to a Python script, e.g. graphs/search.py"
-option "-l --level <level>" help="Log level: off | info | debug | trace" default="info"
-option "-p --pause <pause>" help="Pause mode: none | marked | all" default="none"
+flag "-l --level <level>" help="Log level: off | info | debug | trace" default="info"
+flag "-p --pause <pause>" help="Pause mode: none | marked | all" default="none"
 '''
 run = '''
 set -euo pipefail

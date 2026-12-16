@@ -20,6 +20,7 @@ extras = "all,store"
 # === Environment, Hooks & Watchers ===
 
 [env]
+PYTHONPATH = "."
 '_'.python.venv = { path = ".venv", create = true }
 
 [hooks]

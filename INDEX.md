@@ -16,4 +16,6 @@
 | &nbsp;&nbsp;↳ [`print_adjacency_list()`](graphs/representation.py#L253) | Print an adjacency list as a Rich table mapping vertices to... |
 | &nbsp;&nbsp;↳ [`print_adjacency_matrix()`](graphs/representation.py#L286) | Print a labeled adjacency matrix using a Rich table. |
 | **[search.py](graphs/search.py)** | Breadth-first search (BFS) graph traversal algorithms on 2D grids. |
-| &nbsp;&nbsp;↳ [`grid_traversal_bfs()`](graphs/search.py#L17) | Traverse a 2D grid in breadth-first order from a starting... |
+| &nbsp;&nbsp;↳ [`grid_traversal_bfs()`](graphs/search.py#L25) | Traverse a 2D grid in breadth-first order from a starting... |
+| &nbsp;&nbsp;↳ [`adjacency_list_traversal_bfs()`](graphs/search.py#L120) | Traces an adjacence list graph in breadth-first order from... |
+| &nbsp;&nbsp;↳ [`adjacency_matrix_traversal_bfs()`](graphs/search.py#L182) | Traverse an adjacency matrix graph in breadth-first order... |

@@ -46,7 +46,8 @@ def topic_files() -> list[Path]:
     return sorted(
         p
         for p in ROOT.glob("*/*.py")
-        if not p.parent.name.startswith((".", "_"))
+        if not p.name.startswith("_")
+        and not p.parent.name.startswith((".", "_"))
         and p.parent.name not in EXCLUDED_DIRS
     )
 

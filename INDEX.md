@@ -6,7 +6,6 @@
 
 | File | Summary |
 | --- | --- |
-| **[_grids.py](graphs/_grids.py)** | Sample raw grid strings and parsed grids for graph and traversal demos. |
 | **[representation.py](graphs/representation.py)** | Convert a character grid into adjacency list and matrix representations. |
 | &nbsp;&nbsp;↳ [`build_grid_from_string()`](graphs/representation.py#L57) | Build a 2D array of single characters from a raw string. |
 | &nbsp;&nbsp;↳ [`build_grid_from_string_concise()`](graphs/representation.py#L88) | Build a 2D array of single characters from a raw string,... |

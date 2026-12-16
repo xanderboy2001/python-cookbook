@@ -6,11 +6,15 @@
 
 | File | Summary |
 | --- | --- |
+| **[_grids.py](graphs/_grids.py)** | Sample raw grid strings and parsed grids for graph and traversal demos. |
 | **[representation.py](graphs/representation.py)** | Convert a character grid into adjacency list and matrix representations. |
 | &nbsp;&nbsp;↳ [`build_grid_from_string()`](graphs/representation.py#L57) | Build a 2D array of single characters from a raw string. |
 | &nbsp;&nbsp;↳ [`build_grid_from_string_concise()`](graphs/representation.py#L88) | Build a 2D array of single characters from a raw string,... |
-| &nbsp;&nbsp;↳ [`grid_to_adjacency_list()`](graphs/representation.py#L102) | Convert a 2D grid into an adjacency list keyed by `(row, col)`. |
-| &nbsp;&nbsp;↳ [`grid_to_adjacency_matrix()`](graphs/representation.py#L163) | Convert a 2D grid into an adjacency matrix and ordered vertex... |
-| &nbsp;&nbsp;↳ [`print_grid()`](graphs/representation.py#L212) | Print a 2D character grid without borders or headers. |
-| &nbsp;&nbsp;↳ [`print_adjacency_list()`](graphs/representation.py#L240) | Print an adjacency list as a Rich table mapping vertices to... |
-| &nbsp;&nbsp;↳ [`print_adjacency_matrix()`](graphs/representation.py#L273) | Print a labeled adjacency matrix using a Rich table. |
+| &nbsp;&nbsp;↳ [`get_grid_item()`](graphs/representation.py#L102) | Look up an item in a grid based on its coordinates. |
+| &nbsp;&nbsp;↳ [`grid_to_adjacency_list()`](graphs/representation.py#L115) | Convert a 2D grid into an adjacency list keyed by `(row, col)`. |
+| &nbsp;&nbsp;↳ [`grid_to_adjacency_matrix()`](graphs/representation.py#L176) | Convert a 2D grid into an adjacency matrix and ordered vertex... |
+| &nbsp;&nbsp;↳ [`print_grid()`](graphs/representation.py#L225) | Print a 2D character grid without borders or headers. |
+| &nbsp;&nbsp;↳ [`print_adjacency_list()`](graphs/representation.py#L253) | Print an adjacency list as a Rich table mapping vertices to... |
+| &nbsp;&nbsp;↳ [`print_adjacency_matrix()`](graphs/representation.py#L286) | Print a labeled adjacency matrix using a Rich table. |
+| **[search.py](graphs/search.py)** | Breadth-first search (BFS) graph traversal algorithms on 2D grids. |
+| &nbsp;&nbsp;↳ [`grid_traversal_bfs()`](graphs/search.py#L17) | Traverse a 2D grid in breadth-first order from a starting... |

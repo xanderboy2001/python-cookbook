@@ -178,14 +178,15 @@ def main() -> int:
     content = render(entries)
     if "--check" in sys.argv[1:]:
         if not INDEX.exists() or INDEX.read_text(encoding="utf-8") != content:
-            print(
-                "INDEX.md is out of date; run `mise run index`.",
-                file=sys.stderr,
+            sys.stderr.write(
+                "INDEX.md is out of date; run `mise run index`.\n",
             )
             return 1
         return 0
     INDEX.write_text(content, encoding="utf-8")
-    print(f"Wrote {INDEX.relative_to(ROOT)} ({len(entries)} entries)")
+    sys.stdout.write(
+        f"Wrote {INDEX.relative_to(ROOT)} ({len(entries)} entries)\n"
+    )
     return 0
 
 

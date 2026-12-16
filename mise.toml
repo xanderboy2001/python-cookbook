@@ -53,6 +53,10 @@ run = "lefthook install"
 description = "Format Python and auto-fix lint"
 run = ["ruff format .", "ruff check --fix ."]
 
+[tasks."fix:md"]
+description = "Auto-fix markdown"
+run = "markdownlint-cli2 --fix"
+
 # --- Linting & Type Checking ---
 
 [tasks."lint:pyproject"]
@@ -65,28 +69,17 @@ description = "Ruff format check + lint"
 sources = ["pyproject.toml", "**/*.py"]
 run = ["ruff format --check .", "ruff check ."]
 
-[tasks.typecheck]
-sources = ["pyproject.toml", "uv.lock", "**/*.py"]
-description = "Type check with ty"
-run = "ty check"
-
 [tasks."lint:md"]
 description = "lint markdown"
 sources = [".markdownlint-cli2.yaml", "**/*.md"]
 run = "markdownlint-cli2"
 
-[tasks."fix:md"]
-description = "Auto-fix markdown"
-run = "markdownlint-cli2 --fix"
+[tasks.typecheck]
+sources = ["pyproject.toml", "uv.lock", "**/*.py"]
+description = "Type check with ty"
+run = "ty check"
 
 # --- Index & Verification ---
-[tasks.doctest]
-description = "Run doctests in every module"
-sources = ["**/*.py"]
-run = '''
-set -euo pipefail
-git ls-files '*.py' | while read -r f; do python -m doctest "$f"; done
-'''
 
 [tasks.index]
 sources = ["scripts/generate_index.py", "**/*.py"]
@@ -98,6 +91,14 @@ run = "uv run scripts/generate_index.py"
 sources = ["scripts/generate_index.py", "**/*.py", "INDEX.md"]
 description = "Fail if INDEX.md is stale"
 run = "uv run scripts/generate_index.py --check"
+
+[tasks.doctest]
+description = "Run doctests in every module"
+sources = ["**/*.py"]
+run = '''
+set -euo pipefail
+git ls-files '*.py' | while read -r f; do python -m doctest "$f"; done
+'''
 
 [tasks.demo]
 sources = ["pyproject.toml", "uv.lock", "**/*.py"]
@@ -139,3 +140,14 @@ echo "Created ${usage_topic}/${usage_name}.py"
 
 # === Execution ===
 
+[tasks.run]
+description = "Run a script with a configurable CODEBOOK_LOG level"
+usage = '''
+arg "<script>" help="Path to a Python script, e.g. graphs/search.py"
+option "-l --level <level>" help="Log level: off | info | debug | trace" default="info"
+option "-p --pause <pause>" help="Pause mode: none | marked | all" default="none"
+'''
+run = '''
+set -euo pipefail
+COOKBOOK_LOG="${usage_level}" COOKBOOK_PAUSE="${usage_pause}" uv run "${usage_script}"
+'''

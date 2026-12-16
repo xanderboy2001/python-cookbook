@@ -2,9 +2,7 @@
 name = "python-cookbook"
 version = "0.0.0"
 requires-python = ">=3.15"
-dependencies = [
-    "rich>=15.0.0",
-]
+dependencies = ["rich>=15.0.0"]
 
 [tool.ruff]
 line-length = 79
@@ -19,8 +17,6 @@ ignore = [
   "COM812", # conflicts with formatter
   "CPY001", # we don't need copyright on every file
   "ISC001", # conflicts with formatter
-  "T201",   # let me use print statements
-  "T203",   # let me use pprint statements
   # Project-specific
   "INP001",  # flat topic dirs are intentionally not packages
   "PLR2004", # magic vlaues are fine in demos

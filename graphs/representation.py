@@ -99,6 +99,19 @@ def build_grid_from_string_concise(raw: str) -> Grid:
     ]
 
 
+def get_grid_item(grid: Grid, coord: Coord) -> str:
+    """Look up an item in a grid based on its coordinates.
+
+    Args:
+        grid: Grid containing the item.
+        coord: Coordinates of the item.
+
+    Returns:
+        Item at given coordinates.
+    """
+    return str(grid[coord[0]][coord[1]])
+
+
 def grid_to_adjacency_list(
     grid: Grid,
     *,

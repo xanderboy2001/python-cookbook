@@ -102,7 +102,7 @@ def parse_entry(path: Path) -> Entry:
         The parsed index entry.
 
     Raises:
-        SystemExit: If the docstring, ``Time:`` or ``Space:`` is missing.
+        SystemExit: If the docstring, `Time:` or `Space:` is missing.
     """
     tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
     doc = ast.get_docstring(tree)

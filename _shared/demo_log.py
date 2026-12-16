@@ -1,7 +1,7 @@
 """Env-var-controlled Rich logging and step-through pausing for demos.
 
 How it works:
-    Each call to ``info``, ``debug``, or ``trace`` re-reads two environment
+    Each call to `info`, `debug`, or `trace` re-reads two environment
     variables, decides wther the message is visible, prints it to stderr
     with Rich, and optionally blocks until Enter is pressed so a demo can
     be stepped through one message at a time.
@@ -27,13 +27,13 @@ Invariant / assumptions:
 Failure modes / edge cases:
     - An unrecognized value in either variable raises ValueError listing the
       valid choices, instead of silently falling back to the default.
-    - Plain ``str`` messages are printed literally with no Rich markup parsing.
-      so data like ``[red]`` is safe; pass a Rich renderable for styling.
+    - Plain `str` messages are printed literally with no Rich markup parsing.
+      so data like `[red]` is safe; pass a Rich renderable for styling.
     - Ctrl-C during a pause raises KeyboardInterrupt, which aborts the demo.
 
 Adapting:
-    - Add a level by extenting ``Level`` and ``_STYLES``.
-    - Log to a file or to stdout by changing the ``Console`` in ``_CONSOLE``.
+    - Add a level by extenting `Level` and `_STYLES`.
+    - Log to a file or to stdout by changing the `Console` in `_CONSOLE`.
 
 Usage:
     from _shared import demo_log

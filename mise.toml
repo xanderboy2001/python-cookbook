@@ -8,8 +8,8 @@ pypi.uvx = true
 [tools]
 python = "3.15"
 uv = "0.13.17"
-ruff = "0.17.7"
-ty = "1.4.0"
+ruff = "0.17.8"
+ty = "1.5.0"
 lefthook = "2.3.3"
 "npm:markdownlint-cli2" = "0.24.2"
 

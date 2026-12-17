@@ -124,21 +124,6 @@ depends = [
   "demo",
 ]
 
-# === Scaffolding ===
-
-[tasks.new]
-description = "Scaffold new algorithm file from the template"
-usage = '''
-arg "<topic>" help="Topic directory, e.g. graphs"
-arg "<name>" help="File name without .py, e.g. bfs_grid"
-'''
-run = '''
-set -euo pipefail
-mkdir -p "${usage_topic}"
-cp _template/algorithm.py "${usage_topic}/${usage_name}.py"
-echo "Created ${usage_topic}/${usage_name}.py"
-'''
-
 # === Execution ===
 
 [tasks.run]

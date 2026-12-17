@@ -25,8 +25,14 @@ PYTHONPATH = "."
 COOKBOOK_LOG = "info"
 
 [hooks]
-enter = "uv sync --quiet"
-postinstall = "uv sync --quiet"
+enter = '''
+uv sync --quiet
+git checkout main --quiet && git fetch --all --quiet
+'''
+postinstall = '''
+uv sync --quiet
+git checkout main --quiet && git fetch --all --quiet
+'''
 
 [[watch_files]]
 patterns = ["pyproject.toml"]

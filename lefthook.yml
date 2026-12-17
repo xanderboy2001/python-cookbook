@@ -19,3 +19,6 @@ pre-commit:
       glob: "*.md"
       run: markdownlint-cli2 --fix {staged_files}
       stage_fixed: true
+    index-freshness:
+      glob: "*.py"
+      run: mise run index:check

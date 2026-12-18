@@ -80,6 +80,10 @@ run = ["ruff format .", "ruff check --fix ."]
 description = "Auto-fix markdown"
 run = "markdownlint-cli2 --fix"
 
+[tasks.fix]
+description = "Runs fmt and fix:md tasks"
+depends = ["fmt", "fix:md"]
+
 # --- Linting & Type Checking ---
 
 [tasks."lint:pyproject"]

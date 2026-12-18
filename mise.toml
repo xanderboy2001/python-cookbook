@@ -139,19 +139,70 @@ done
 '''
 
 [tasks.check]
+alias = "c"
 description = "Everything CI runs"
 depends = ["lint:*", "doctest", "index:check", "demo"]
 
 # --- Execution ---
 
 [tasks.play]
-description = "Run a script with a configurable CODEBOOK_LOG level"
+alias = "p"
+description = "Run a script with configurable COOKBOOK_LOG and COOKBOOK_PAUSE"
 usage = '''
 arg "<script>" help="Path to a Python script, e.g. graphs/search.py"
-flag "-l --level <level>" help="Log level: off | info | debug | trace" default="info"
-flag "-p --pause <pause>" help="Pause mode: none | marked | all" default="none"
+flag "-l --level <level>" help="Log level" default="info" {
+  choices "off" "info" "debug" "trace"
+}
+flag "-p --pause <pause>" help="Pause mode" default="none" {
+  choices "none" "marked" "all"
+}
 '''
-run = '''
-set -euo pipefail
-COOKBOOK_LOG="${usage_level}" COOKBOOK_PAUSE="${usage_pause}" uv run "${usage_script}"
-'''
+run = 'COOKBOOK_LOG="${usage_level}" COOKBOOK_PAUSE="${usage_pause}" uv run "${usage_script}"'
+
+[tasks."play:quiet"]
+description = "Run a script with no logging and no pauses"
+env = { COOKBOOK_LOG = "off", COOKBOOK_PAUSE = "none" }
+usage = 'arg "<script>" help="Path to a Python script"'
+run = 'uv run "${usage_script}"'
+
+[tasks."play:info"]
+description = "Run a script with info logging and no pauses"
+env = { COOKBOOK_LOG = "info", COOKBOOK_PAUSE = "none" }
+usage = 'arg "<script>" help="Path to a Python script"'
+run = 'uv run "${usage_script}"'
+
+[tasks."play:debug"]
+description = "Run a script with debug logging and no pauses"
+env = { COOKBOOK_LOG = "debug", COOKBOOK_PAUSE = "none" }
+usage = 'arg "<script>" help="Path to a Python script"'
+run = 'uv run "${usage_script}"'
+
+[tasks."play:trace"]
+description = "Run a script with trace logging and no pauses"
+env = { COOKBOOK_LOG = "trace", COOKBOOK_PAUSE = "none" }
+usage = 'arg "<script>" help="Path to a Python script"'
+run = 'uv run "${usage_script}"'
+
+[tasks."play:marked"]
+description = "Run a script with info logging, pausing at marked points"
+env = { COOKBOOK_LOG = "info", COOKBOOK_PAUSE = "marked" }
+usage = 'arg "<script>" help="Path to a Python script"'
+run = 'uv run "${usage_script}"'
+
+[tasks."play:step"]
+description = "Run a script with info logging, pausing at every step"
+env = { COOKBOOK_LOG = "info", COOKBOOK_PAUSE = "all" }
+usage = 'arg "<script>" help="Path to a Python script"'
+run = 'uv run "${usage_script}"'
+
+[tasks."play:trace-marked"]
+description = "Run a script with trace logging, pausing at marked points"
+env = { COOKBOOK_LOG = "trace", COOKBOOK_PAUSE = "marked" }
+usage = 'arg "<script>" help="Path to a Python script"'
+run = 'uv run "${usage_script}"'
+
+[tasks."play:trace-step"]
+description = "Run a script with trace logging, pausing at every step"
+env = { COOKBOOK_LOG = "trace", COOKBOOK_PAUSE = "all" }
+usage = 'arg "<script>" help="Path to a Python script"'
+run = 'uv run "${usage_script}"'

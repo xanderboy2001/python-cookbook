@@ -1,0 +1,24 @@
+# <Topic> Guide
+
+[Home](../README.md) · [Full Index](../INDEX.md) · [Workflow](workflow.md) · [Conventions](conventions.md) · [Cheatsheet](cheatsheet.md)
+
+---
+
+## Choosing an Approach
+
+| File | Algorithm / Structure | Best For | Key Trade-off |
+| --- | --- | --- | --- |
+| [`<file>.py`](../<topic>/<file>.py) | **<Name>** | <Scenario> | <Trade-off> |
+
+---
+
+## Common Pitfalls
+
+- **<Gotcha>:** <What breaks and the quick fix.>
+
+---
+
+## Navigation
+
+- **Previous:** [<Prev Title>](<prev>.md)
+- **Catalog:** [Full Function & Module Index ->](../INDEX.md)

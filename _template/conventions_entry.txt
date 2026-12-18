@@ -1,0 +1,1 @@
+- **<Rule Name>:** <What to do> (for example, `<short example>`). <Why it matters.>

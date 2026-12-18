@@ -1,0 +1,25 @@
+"""<One-line summary pulled into INDEX.md>.
+
+How it works:
+    <2-4 lines on the core mechanism and data structures used.>
+
+Complexity:
+    Time:   O(<...>)
+    Space:  O(<...>)
+
+When to use:
+    - <Best fit scenario>
+    - <Prefer <alternative> when ...>
+
+Invariants / assumptions:
+    - <Input/state guarantees that must hold true.>
+
+Failure modes / edge cases:
+    - <Empty input, unreachable goal, negative weights, etc.>
+
+Adapting:
+    - <How to tweak for a variant, e.g. 8-way grid, weighted edges.>
+
+Usage:
+    mise run play:debug <topic>/<file>.py
+"""

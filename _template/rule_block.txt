@@ -1,0 +1,4 @@
+## <Topic> Rules
+
+- <Core invariant or coordinate/indexing convention.>
+- <Common pitfall and how to avoid it.>

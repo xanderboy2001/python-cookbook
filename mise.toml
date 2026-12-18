@@ -94,7 +94,11 @@ run = "validate-pyproject pyproject.toml"
 [tasks."lint:py"]
 description = "Ruff format check + lint"
 sources = ["pyproject.toml", "**/*.py"]
-run = ["ruff format --check .", "ruff check ."]
+run = '''
+set -euo pipefail
+git ls-files -z '*.py' | xargs -0 ruff format --check
+git ls-files -z '*.py' | xargs -0 ruff check
+'''
 
 [tasks."lint:md"]
 description = "lint markdown"
@@ -104,7 +108,7 @@ run = "markdownlint-cli2"
 [tasks."lint:types"]
 sources = ["pyproject.toml", "uv.lock", "**/*.py"]
 description = "Type check with ty"
-run = "ty check"
+run = "git ls-files -z '*.py' | xargs -0 ty check"
 
 # --- Index & Verification ---
 

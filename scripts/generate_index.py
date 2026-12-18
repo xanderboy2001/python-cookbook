@@ -6,6 +6,9 @@ Usage:
 """
 
 import ast
+import errno
+import shutil
+import subprocess
 import sys
 import textwrap
 from dataclasses import dataclass
@@ -41,12 +44,27 @@ def topic_files() -> list[Path]:
     """Find cookbook modules in the flat topic directories.
 
     Returns:
-        Soted paths of every topic module.
+        Soted paths of every tracked topic module.
     """
+    git_cmd = shutil.which("git")
+    if git_cmd is None:
+        raise FileNotFoundError(
+            errno.ENOENT, "git executable not found on PATH"
+        )
+    output = subprocess.run(  # noqa: S603
+        [git_cmd, "ls-files", "-z", "*.py"],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout
+    paths = (ROOT / name for name in output.split("\0") if name)
     return sorted(
         p
-        for p in ROOT.glob("*/*.py")
-        if not p.name.startswith("_")
+        for p in paths
+        if p.parent.parent == ROOT
+        and p.is_file()
+        and not p.name.startswith("_")
         and not p.parent.name.startswith((".", "_"))
         and p.parent.name not in EXCLUDED_DIRS
     )

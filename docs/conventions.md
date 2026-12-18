@@ -34,6 +34,22 @@ Style, typing, documentation, and presentation standards used across the cookboo
 
 ---
 
+## Estimating Complexity
+
+1. **Name input variables first:** Use `R` and `C` for rows and columns (`R * C` cells), or `V` and `E` for
+  vertices and edges in graphs.
+2. **Count loop and call scaling:** Add sequential steps (`O(A + B)`), multiply nested or per-item work
+  (`O(R * C)` for grids or `O(V * E)` for adjacency-list traversal), and include `log` factors when using a
+  heap (`O((V + E) log V)`).
+3. **Watch for hidden inner costs:** A linear scan (`list.pop(0)` or `x in list`) or row scan (`O(V)` per
+  pop on an adjacency matrix) changes scaling even when the outer loop looks simple.
+4. **Drop constants and lower terms:** Simplify `2V + $E` to `O(V + E)` and `V^2 + V` to `O(V^2)` in `Complexity:`
+  blocks.
+5. **Track auxiliary space:** Count structures that grow with input size (`visited`, queues, stacks, distance maps,
+  heaps, and recursion depth) rather than the fixed scratch variables.
+
+---
+
 ## Navigation
 
 - **Previous:** [Workflow & Tooling](workflow.md)

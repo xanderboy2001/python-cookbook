@@ -19,7 +19,7 @@ ignore = [
   "ISC001", # conflicts with formatter
   # Project-specific
   "INP001",  # flat topic dirs are intentionally not packages
-  "PLR2004", # magic vlaues are fine in demos
+  "PLR2004", # magic values are fine in demos
   "S101",    # assert is fine for demo sanity checks
 ]
 

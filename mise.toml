@@ -55,6 +55,21 @@ run = "markdownlint-cli2"
 description = "Install git hooks"
 run = "lefthook install"
 
+# --- Maintenance ---
+
+[tasks.clean]
+description = "Remove the virtualenv and tool caches"
+run = '''
+set -euo pipefail
+rm -rf .venv .ruff_cache
+find . -type d -name __pycache__ -prune -exec rm -rf {} +
+'''
+
+[tasks."clean:all"]
+description = "Run the clean task followed by `uv sync`"
+depends = "clean"
+run = "uv sync"
+
 # --- Formatting ---
 
 [tasks.fmt]

@@ -144,7 +144,7 @@ depends = ["lint:*", "doctest", "index:check", "demo"]
 
 # --- Execution ---
 
-[tasks.run]
+[tasks.play]
 description = "Run a script with a configurable CODEBOOK_LOG level"
 usage = '''
 arg "<script>" help="Path to a Python script, e.g. graphs/search.py"

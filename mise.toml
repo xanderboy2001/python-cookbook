@@ -123,7 +123,7 @@ done
 description = "Everything CI runs"
 depends = ["lint:*", "doctest", "index:check", "demo"]
 
-# === Execution ===
+# --- Execution ---
 
 [tasks.run]
 description = "Run a script with a configurable CODEBOOK_LOG level"

@@ -1,24 +1,35 @@
 pre-commit:
-  parallel: true
-  commands:
-    validate-pyproject:
-      glob: "pyproject.toml"
-      run: validate-pyproject pyproject.toml
-    ruff-format:
+  piped: true
+  jobs:
+    - group:
+        parallel: true
+        jobs:
+          - name: validate-pyproject
+            glob: "pyproject.toml"
+            run: mise run lint:pyproject
+          - name: ty
+            glob: "*.py"
+            run: mise run lint:types
+          - group:
+              piped: true
+              jobs:
+                - name: ruff-format
+                  glob: "*.py"
+                  run: mise exec -- ruff format {staged_files}
+                  stage_fixed: true
+                - name: ruff-check
+                  glob: "*.py"
+                  run: mise exec -- ruff check --fix {staged_files}
+                  stage_fixed: true
+    - name: index
       glob: "*.py"
-      run: ruff format {staged_files}
-      stage_fixed: true
-    ruff-check:
-      glob: "*.py"
-      run: ruff check --fix {staged_files}
-      stage_fixed: true
-    ty:
-      glob: "*.py"
-      run: ty check
-    markdownlint:
+      run: mise run index && git add INDEX.md
+    - name: markdownlint
       glob: "*.md"
-      run: markdownlint-cli2 --fix {staged_files}
+      run: mise exec -- markdownlint-cli2 --fix {staged_files}
       stage_fixed: true
-    index-freshness:
-      glob: "*.py"
-      run: mise run index:check
+
+pre-push:
+  commands:
+    check:
+      run: mise run check

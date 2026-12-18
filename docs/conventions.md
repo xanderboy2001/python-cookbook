@@ -50,6 +50,19 @@ Style, typing, documentation, and presentation standards used across the cookboo
 
 ---
 
+## Mermaid Diagrams
+
+- **Default to prose first:** Prefer clear `How it works:` docstrings and `rich` demos; add a Mermaid diagram only
+  when multi-step state transitions, branching logic, or invariants are hard to picture from text alone.
+- **Good candidates:** Priority-queue relaxation loops (such as Dijkstra), graph state transitions, cycle or
+  backtracking branches, and union-find or topological-sort updates.
+- **Skip redundant diagrams:** Do not add diagrams for simple linear helpers, basic I/O, or trivial wrappers where a
+  chart would just repeat the code line-by-line.
+- **Keep diagrams compact:** Aim for roughly 5 to 12 nodes showing conceptual flow rather than low-level loop
+  boilerplate, and run `mise run lint:md` after editing Markdown files.
+
+---
+
 ## Navigation
 
 - **Previous:** [Workflow & Tooling](workflow.md)

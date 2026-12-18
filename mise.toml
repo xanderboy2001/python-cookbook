@@ -26,6 +26,7 @@ extras = "all,store"
 PYTHONPATH = "."
 '_'.python.venv = { path = ".venv", create = true }
 COOKBOOK_LOG = "info"
+COOKBOOK_PAUSE = "none"
 
 [hooks]
 enter = '''

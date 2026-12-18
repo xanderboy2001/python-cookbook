@@ -82,7 +82,7 @@ description = "lint markdown"
 sources = [".markdownlint-cli2.yaml", "**/*.md"]
 run = "markdownlint-cli2"
 
-[tasks.typecheck]
+[tasks."lint:types"]
 sources = ["pyproject.toml", "uv.lock", "**/*.py"]
 description = "Type check with ty"
 run = "ty check"
@@ -121,15 +121,7 @@ done
 
 [tasks.check]
 description = "Everything CI runs"
-depends = [
-  "lint:py",
-  "lint:pyproject",
-  "typecheck",
-  "lint:md",
-  "doctest",
-  "index:check",
-  "demo",
-]
+depends = ["lint:*", "doctest", "index:check", "demo"]
 
 # === Execution ===
 

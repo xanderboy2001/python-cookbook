@@ -29,10 +29,7 @@ COOKBOOK_LOG = "info"
 COOKBOOK_PAUSE = "none"
 
 [hooks]
-enter = '''
-uv sync --quiet
-git checkout main --quiet && git fetch --all --quiet
-'''
+enter = "uv sync --quiet"
 postinstall = '''
 uv sync --quiet
 git checkout main --quiet && git fetch --all --quiet

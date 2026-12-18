@@ -63,6 +63,22 @@ Style, typing, documentation, and presentation standards used across the cookboo
 
 ---
 
+## When to use Templates
+
+- [**Module docstrings:**](../_template/module_docstring.txt) Use on every new algorithm or data-structure `.py` module
+  in a flat topic folder so `scripts/generate_index.py` gets a clean first-line summary and readers get consistent
+  complexity and edge cases.
+- [**`README.md` entries:**](/_template/readme_entry.txt) Add a row to **Browse by Topic** only when creating a new topic
+  directory or adding a major foundational file you want highlighted at the top level.
+- [**`docs/conventions.md` entries:**](../_template/conventions_entry.txt) Add a bullet only when adopting a rule or
+  convention that applies across the whole repository rather than a single algorithm.
+- [**`docs/cheatsheet.md` entries:**](../_template/cheatsheet_entry.txt) Add a comparison row or rule block when choosing
+  between algorithms or tracking coordinate/indexing rules across multiple modules.
+- [**Per-topic guides (`docs/<topic>.md`):**](../_template/topic_guide.txt) Skip by default; add one only when a topic
+  folder has several modules and needs side-by-side comparison prose beyond [`cheetsheet.md`](./cheatsheet.md)
+
+---
+
 ## Navigation
 
 - **Previous:** [Workflow & Tooling](workflow.md)

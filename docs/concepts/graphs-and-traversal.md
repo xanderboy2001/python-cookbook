@@ -208,10 +208,10 @@ def bfs(graph: dict[str, list[str]], start: str) -> list[str]:
   while queue:
     node = queue.popleft()
     order.append(node)
-    for neighbor in graph.get(node, [])
+    for neighbor in graph.get(node, []):
       if neighbor not in visited:
-      visited.add(neighbor)
-      queue.append(neighbor)
+        visited.add(neighbor)
+        queue.append(neighbor)
 
   return order
 ```

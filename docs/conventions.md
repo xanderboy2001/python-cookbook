@@ -1,6 +1,6 @@
 # Coding Conventions
 
-[Home](README.md) · [Full Index](INDEX.md) · [Workflow](docs/workflow.md) · [Conventions](docs/conventions.md) · [Cheatsheet](docs/cheatsheet.md)
+[Home](/README.md) · [Full Index](INDEX.md) · [Workflow](docs/workflow.md) · [Conventions](docs/conventions.md) · [Cheatsheet](docs/cheatsheet.md)
 
 Style, typing, documentation, and presentation standards used across the cookbook modules.
 
@@ -75,7 +75,7 @@ Style, typing, documentation, and presentation standards used across the cookboo
 - [**`docs/cheatsheet.md` entries:**](../_template/cheatsheet_entry.txt) Add a comparison row or rule block when choosing
   between algorithms or tracking coordinate/indexing rules across multiple modules.
 - [**Per-topic guides (`docs/<topic>.md`):**](../_template/topic_guide.txt) Skip by default; add one only when a topic
-  folder has several modules and needs side-by-side comparison prose beyond [`cheetsheet.md`](./cheatsheet.md)
+  folder has several modules and needs side-by-side comparison prose beyond [`cheatsheet.md`](./cheatsheet.md)
 
 ---
 

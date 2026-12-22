@@ -1,4 +1,4 @@
-# Data Structure & Graph Cheetsheet
+# Data Structure & Graph Cheatsheet
 
 [Home](/README.md) · [Full Index](INDEX.md) · [Workflow](docs/workflow.md) · [Conventions](docs/conventions.md) · [Cheatsheet](docs/cheatsheet.md)
 

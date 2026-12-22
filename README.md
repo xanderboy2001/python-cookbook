@@ -1,6 +1,6 @@
 # Python Algorithms & Data Structures Cookbook
 
-[Home](README.md) · [Full Index](INDEX.md) · [Workflow](docs/workflow.md) · [Conventions](docs/conventions.md) · [Cheatsheet](docs/cheatsheet.md)
+[Home](/README.md) · [Full Index](INDEX.md) · [Workflow](docs/workflow.md) · [Conventions](docs/conventions.md) · [Cheatsheet](docs/cheatsheet.md)
 
 A personal, self-contained reference cookbook of Python implementations for core algorithms, data structures, and graph
   representations.

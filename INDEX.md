@@ -10,6 +10,8 @@
 | &nbsp;&nbsp;↳ [`grid_traversal_bfs()`](graphs/bfs.py#L27) | Traverse a 2D grid in breadth-first order from a starting... |
 | &nbsp;&nbsp;↳ [`adjacency_list_traversal_bfs()`](graphs/bfs.py#L122) | Traces an adjacency list graph in breadth-first order from... |
 | &nbsp;&nbsp;↳ [`adjacency_matrix_traversal_bfs()`](graphs/bfs.py#L194) | Traverse an adjacency matrix graph in breadth-first order... |
+| **[dfs.py](graphs/dfs.py)** | Depth-first search (DFS) traversal of a graph stored as an adjacency list. |
+| &nbsp;&nbsp;↳ [`adjacency_list_traversal_dfs_recursive()`](graphs/dfs.py#L35) | Traverse an adjacency list depth-first from `node` using... |
 | **[representation.py](graphs/representation.py)** | Convert a character grid into adjacency list and matrix representations. |
 | &nbsp;&nbsp;↳ [`build_grid_from_string()`](graphs/representation.py#L58) | Build a 2D array of single characters from a raw string. |
 | &nbsp;&nbsp;↳ [`build_grid_from_string_concise()`](graphs/representation.py#L89) | Build a 2D array of single characters from a raw string,... |

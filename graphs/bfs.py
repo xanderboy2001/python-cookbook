@@ -18,7 +18,9 @@ from graphs.representation import (
     AdjacencyMatrix,
     Coord,
     Grid,
+    print_adjacency_list,
     print_grid,
+    print_traversal_tree,
 )
 
 
@@ -119,42 +121,52 @@ def grid_traversal_bfs(grid: Grid, start: Coord) -> None:
 
 def adjacency_list_traversal_bfs[V: Hashable](
     adj: AdjacencyList[V], start: V
-) -> None:
-    """Traces an adjacence list graph in breadth-first order from `start`.
+) -> list[V]:
+    """Traces an adjacency list graph in breadth-first order from `start`.
 
     Visits vertices layer by layer following outgoing neighbor lists in `adj`,
-    using `visited` as a set so arbitrary hashable vertices do not require a
-    pre-allocated dense matrix or coordinate grid.
+    using `visited` as a set and FIFO `deque` so arbitrary hashable vertices
+    do not require a pre-allocated dense matrix or coordinate grid.
 
     Args:
         adj: Adjacency list mapping each vertex to its outgoing neighbors.
         start: Starting vertex for the breadth-first traversal.
+
+    Returns:
+        Vertices in the order they were popped and visited.
     """
     demo_log.info(
         "Starting BFS traversal on adjacency-list across "
-        f"{len(adj)} vertices from {start}.",
+        f"{len(adj)} vertices from {start!r}.",
         pause=True,
     )
 
     # Track visited vertices with set (unordered, unique list)
+    # so each node enters the queue at most once.
     visited: set[V] = {start}
 
     # FIFO queue holds vertices in order of discovery.
     queue: deque[V] = deque([start])
-    demo_log.trace(f"Enqueued start vertex {start} and marked as visited.")
+
+    # Record final pop/visit order
+    order: list[V] = []
+
+    demo_log.trace(f"Enqueued start vertex {start!r} and marked as visited.")
 
     step = 0
     while queue:
         step += 1
         # Pop oldest vertex.
         current = queue.popleft()
+        order.append(current)
         # Adj maps vertex to list of neighbors, so look for `current`'s
         # neighbors and return empty list if there are none.
         neighbors = adj.get(current, [])
 
         demo_log.debug(
-            f"Step {step}: popped {current} with {len(neighbors)} neighbor(s) "
-            f"Remaining queue: {list(queue)}",
+            f"Step {step}: popped {current!r} "
+            f"(visit=#{len(order)}, neighbors={len(neighbors)}, "
+            f"queue={list(queue)}.",
             pause=True,
         )
 
@@ -162,7 +174,7 @@ def adjacency_list_traversal_bfs[V: Hashable](
             # Skip neighbors we've already visited
             if neighbor in visited:
                 demo_log.trace(
-                    f"Skipping neighbor {neighbor} of {current}: "
+                    f"Skipping neighbor {neighbor!r} of {current!r}: "
                     "already visited"
                 )
                 continue
@@ -170,13 +182,13 @@ def adjacency_list_traversal_bfs[V: Hashable](
             # Mark visited so another frontier node can't re-queue it.
             visited.add(neighbor)
             queue.append(neighbor)
-            demo_log.trace(f"Enqueued neighbor {neighbor} of {current}")
+            demo_log.trace(f"Enqueued neighbor {neighbor!r} of {current!r}")
 
     demo_log.info(
-        f"Completed adjacency-list BFS traversal: visited {len(visited)} "
-        f"node(s) in {step} steps.",
-        pause=True,
+        f"Completed adjacency-list BFS traversal: visited {len(order)} "
+        f"node(s) in {step} steps."
     )
+    return order
 
 
 def adjacency_matrix_traversal_bfs[V: Hashable](
@@ -281,7 +293,11 @@ def _main() -> None:
     print_grid(grid, console)
 
     grid_traversal_bfs(grid=grid, start=start)
-    adjacency_list_traversal_bfs(adj=adj_list, start=start)
+    print_adjacency_list(adj_list, console)
+    adj_list_order = adjacency_list_traversal_bfs(adj=adj_list, start=start)
+    print_traversal_tree(
+        adj_list, start, adj_list_order, title="BFS", console=console
+    )
     adjacency_matrix_traversal_bfs(
         vertices=vertices, matrix=adj_matrix, start=start
     )

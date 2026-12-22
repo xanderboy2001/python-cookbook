@@ -32,4 +32,5 @@ pre-commit:
 pre-push:
   commands:
     check:
-      run: mise run check
+      use_stdin: true
+      run: ./scripts/pre-push-check.sh

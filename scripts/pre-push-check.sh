@@ -105,7 +105,7 @@ main() {
     if [[ -z "${commit_list}" ]]; then
         return 0
     fi
-    mapfile -f commits <<< "${commit_list}"
+    mapfile -t commits <<< "${commit_list}"
 
     # Git hooks export variables that would point back at the main checkout.
     # shellcheck disable=SC2046

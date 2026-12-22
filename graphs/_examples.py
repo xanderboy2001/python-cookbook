@@ -17,40 +17,40 @@ WALLS: set[str] = {"#"}
 # --- Raw grid strings ---
 
 SMALL_RAW: str = r"""
-123
-456
-789
+ABC
+DEF
+HIJ
 """
 
 MEDIUM_RAW: str = r"""
-0123
-4567
-89AB
-CDEF
+ABCD
+EFGH
+IJKL
+MNOP
 """
 
 LARGE_RAW: str = r"""
-abcde
-fghij
-klmno
-pqrst
-uvwxy
+ABCDE
+FGHIJ
+KLMNO
+PQRST
+UVWXY
 """
 
 # 3 rows x 5 cols: tests horizontal vs. vertical bounds
 WIDE_RAW: str = r"""
-12345
-6789a
-bcdef
+ABCDE
+FGHIJ
+KLMNO
 """
 
 # 5 rows x 3 cols: tests deeper vertical paths and narrower row width
 TALL_RAW: str = r"""
-123
-456
-789
-abc
-def
+ABC
+DEF
+HIJ
+KLM
+NOP
 """
 
 # 4 rows x 6 cols: '.' open cells and '#' walls for blocked neighbors

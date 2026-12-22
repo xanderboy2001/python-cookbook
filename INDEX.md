@@ -19,4 +19,4 @@
 | &nbsp;&nbsp;↳ [`print_grid()`](graphs/representation.py#L226) | Print a 2D character grid without borders or headers. |
 | &nbsp;&nbsp;↳ [`print_adjacency_list()`](graphs/representation.py#L254) | Print an adjacency list as a Rich table mapping vertices to... |
 | &nbsp;&nbsp;↳ [`print_adjacency_matrix()`](graphs/representation.py#L287) | Print a labeled adjacency matrix using a Rich table. |
-| &nbsp;&nbsp;↳ [`print_traversal_tree()`](graphs/representation.py#L322) | (no description) |
+| &nbsp;&nbsp;↳ [`print_traversal_tree()`](graphs/representation.py#L322) | Print a depth-first tree of a graph, annotated with traversal... |

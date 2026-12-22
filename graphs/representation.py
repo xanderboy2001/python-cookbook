@@ -27,6 +27,7 @@ from collections.abc import Hashable, Sequence
 from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
+from rich.tree import Tree
 
 GRAPH = """
 123
@@ -316,6 +317,63 @@ def print_adjacency_matrix[V: Hashable](
 
     # Render the matrix table to the console.
     out.print(table)
+
+
+def print_traversal_tree[V: Hashable](
+    adj: AdjacencyList[V],
+    start: V,
+    order: Sequence[V],
+    *,
+    title: str = "Traversal Tree",
+    console: Console | None = None,
+) -> None:
+    """Print a depth-first tree of a graph, annotated with traversal ranks.
+
+    The tree is rooted at `start` and expanded depth-first, following the
+    neighbor order in `adj`. A neighbor that has already been expanded is
+    shown as a dimmed "(seen)" leaf, which prevents cycles from recursing
+    forever. The tree's shape comes from `adj`, while `order` only controls
+    the `#N` rank shown beside each vertex.
+
+    Args:
+        adj: Adjacency list mapping each vertex to its adjacent vertices.
+        start: Vertex used as the root of the tree. If it is not a key in
+            `adj`, only the root is printed.
+        order: Vertices in the sequence they were visited, ranked from 1.
+            Vertices missing from `order` are shown without a rank. If a
+            vertex appears more than once, its last position is used.
+        title: Text prefixed to the root label.
+        console: Optional Rich Console instance; creates one if omitted.
+
+    Returns:
+        None. The tree is written to the console.
+
+    Raises:
+        RecursionError: If the depth-first path through `adj` exceeds
+            Python's recursion limit.
+    """
+    out = console if console is not None else Console()
+    rank = {vertex: idx for idx, vertex in enumerate(order, start=1)}
+    seen: set[V] = set()
+
+    def _label(vertex: V, note: str = "") -> str:
+        badge = f" #{rank[vertex]}" if vertex in rank else ""
+        return f"{vertex!r}{badge}{note}"
+
+    root = Tree(f"{title}: {_label(start)}")
+
+    def _attach(branch: Tree, vertex: V) -> None:
+        seen.add(vertex)
+        for neighbor in adj.get(vertex, []):
+            if neighbor in seen:
+                branch.add(f"[dim]{neighbor!r} (seen)[/]")
+                continue
+            child = branch.add(_label(neighbor))
+            _attach(child, neighbor)
+
+    if start in adj:
+        _attach(root, start)
+    out.print(root)
 
 
 def main() -> None:

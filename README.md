@@ -14,7 +14,7 @@ Built for quick lookup, terminal visualization, and direct adaptation into new p
 | --- | --- | --- |
 | **Graphs** | Graph representations, coordinate grids, and traversal patterns. | [`graphs/`](graphs/) · [`representations.py`](graphs/representations.py) |
 | **Full Catalog** | Auto-generated index of every module, function, and source line | [`INDEX.md`](INDEX.md) |
-| **Guides & Notes** | Scaffolding workflow, style rules, and data structure trade-offs | [Workflow](docs/workflow.md) · [Conventions](docs/conventions.md) · [Cheetsheet](docs/cheatsheet.md) |
+| **Guides & Notes** | Scaffolding workflow, style rules, and data structure trade-offs | [Workflow](docs/workflow.md) · [Conventions](docs/conventions.md) · [Cheatsheet](docs/cheatsheet.md) |
 
 ---
 

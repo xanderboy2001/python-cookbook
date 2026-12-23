@@ -48,6 +48,9 @@ type Coord = tuple[int, int]
 # Generic adjacency list mapping each vertex V to its list of neighbors.
 type AdjacencyList[V: Hashable] = dict[V, list[V]]
 
+# Generic weighted graph mapping each vertex V to (neighbor, weight) pairs.
+type WeightedGraph[V: Hashable] = dict[V, list[tuple[V, int | float]]]
+
 # Generic adjacency matrix represented as a 2D list of integer entries.
 type AdjacencyMatrix = list[list[int]]
 
@@ -279,6 +282,70 @@ def print_adjacency_list[V: Hashable](
             ", ".join(str(n) for n in neighbors) if neighbors else "(none)"
         )
         table.add_row(str(vertex), neighbor_str)
+
+    # Render the table to the console.
+    out.print(table)
+
+
+def weighted_graph_to_adjacency_list[V: Hashable](
+    graph: WeightedGraph[V],
+) -> AdjacencyList[V]:
+    """Convert a weighted graph into an adjacency list.
+
+    Args:
+        graph: Weighted graph.
+
+    Returns:
+        Dictionary mapping each possible `(row, col)` to its neighbor coords.
+    """
+    adj: AdjacencyList[V] = {
+        node: [neighbor for neighbor, _ in edges]
+        for node, edges in graph.items()
+    }
+    for edges in graph.values():
+        for neighbor, _ in edges:
+            adj.setdefault(neighbor, [])
+    return adj
+
+
+def print_weighted_graph[V: Hashable](
+    graph: WeightedGraph[V],
+    console: Console | None = None,
+    *,
+    title: str = "Weighted Graph",
+) -> None:
+    """Print a weighted graph as a Rich table mapping vertices to edges.
+
+    Args:
+        graph: Adjacency mapping from each vertex to `(neighbor, weight)`
+            pairs.
+        console: Optional Rich Console instance; creates one if omitted.
+        title: Title displayed above the rendered Rich table.
+
+    Returns:
+        None. The table is written to the console.
+    """
+    # Use the provided console or instantiate a default one.
+    out: Console = console if console is not None else Console()
+
+    # Build a formatted table with clean borders and clear column headers.
+    table = Table(title=title, show_lines=True)
+
+    # First column shows the source vertex.
+    table.add_column("Vertex", style="bold cyan")
+
+    # Seconds column lists outgoing edges formatted as neighbor (weight).
+    table.add_column("Edges (weight)", style="magenta")
+
+    # Add one row per vertex in the weighted graph.
+    for vertex, edges in graph.items():
+        # Format edges as a comma-separated string, or "(none)" if empty.
+        edge_str: str = (
+            ", ".join(f"{neighbor} ({weight})" for neighbor, weight in edges)
+            if edges
+            else "(none)"
+        )
+        table.add_row(str(vertex), edge_str)
 
     # Render the table to the console.
     out.print(table)

@@ -12,13 +12,17 @@
 | &nbsp;&nbsp;↳ [`adjacency_matrix_traversal_bfs()`](graphs/bfs.py#L194) | Traverse an adjacency matrix graph in breadth-first order... |
 | **[dfs.py](graphs/dfs.py)** | Depth-first search (DFS) traversal of a graph stored as an adjacency list. |
 | &nbsp;&nbsp;↳ [`adjacency_list_traversal_dfs_recursive()`](graphs/dfs.py#L35) | Traverse an adjacency list depth-first from `node` using... |
+| **[dijkstra.py](graphs/dijkstra.py)** | Find shortest distances from one node using Dijkstra's algorithm. |
+| &nbsp;&nbsp;↳ [`dijkstra()`](graphs/dijkstra.py#L18) | Compute shortest distances from `start` to reachable vertices. |
 | **[representation.py](graphs/representation.py)** | Convert a character grid into adjacency list and matrix representations. |
-| &nbsp;&nbsp;↳ [`build_grid_from_string()`](graphs/representation.py#L58) | Build a 2D array of single characters from a raw string. |
-| &nbsp;&nbsp;↳ [`build_grid_from_string_concise()`](graphs/representation.py#L89) | Build a 2D array of single characters from a raw string,... |
-| &nbsp;&nbsp;↳ [`get_grid_item()`](graphs/representation.py#L103) | Look up an item in a grid based on its coordinates. |
-| &nbsp;&nbsp;↳ [`grid_to_adjacency_list()`](graphs/representation.py#L116) | Convert a 2D grid into an adjacency list keyed by `(row, col)`. |
-| &nbsp;&nbsp;↳ [`grid_to_adjacency_matrix()`](graphs/representation.py#L177) | Convert a 2D grid into an adjacency matrix and ordered vertex... |
-| &nbsp;&nbsp;↳ [`print_grid()`](graphs/representation.py#L226) | Print a 2D character grid without borders or headers. |
-| &nbsp;&nbsp;↳ [`print_adjacency_list()`](graphs/representation.py#L254) | Print an adjacency list as a Rich table mapping vertices to... |
-| &nbsp;&nbsp;↳ [`print_adjacency_matrix()`](graphs/representation.py#L287) | Print a labeled adjacency matrix using a Rich table. |
-| &nbsp;&nbsp;↳ [`print_traversal_tree()`](graphs/representation.py#L322) | Print a depth-first tree of a graph, annotated with traversal... |
+| &nbsp;&nbsp;↳ [`build_grid_from_string()`](graphs/representation.py#L61) | Build a 2D array of single characters from a raw string. |
+| &nbsp;&nbsp;↳ [`build_grid_from_string_concise()`](graphs/representation.py#L92) | Build a 2D array of single characters from a raw string,... |
+| &nbsp;&nbsp;↳ [`get_grid_item()`](graphs/representation.py#L106) | Look up an item in a grid based on its coordinates. |
+| &nbsp;&nbsp;↳ [`grid_to_adjacency_list()`](graphs/representation.py#L119) | Convert a 2D grid into an adjacency list keyed by `(row, col)`. |
+| &nbsp;&nbsp;↳ [`grid_to_adjacency_matrix()`](graphs/representation.py#L180) | Convert a 2D grid into an adjacency matrix and ordered vertex... |
+| &nbsp;&nbsp;↳ [`print_grid()`](graphs/representation.py#L229) | Print a 2D character grid without borders or headers. |
+| &nbsp;&nbsp;↳ [`print_adjacency_list()`](graphs/representation.py#L257) | Print an adjacency list as a Rich table mapping vertices to... |
+| &nbsp;&nbsp;↳ [`weighted_graph_to_adjacency_list()`](graphs/representation.py#L290) | Convert a weighted graph into an adjacency list. |
+| &nbsp;&nbsp;↳ [`print_weighted_graph()`](graphs/representation.py#L311) | Print a weighted graph as a Rich table mapping vertices to... |
+| &nbsp;&nbsp;↳ [`print_adjacency_matrix()`](graphs/representation.py#L354) | Print a labeled adjacency matrix using a Rich table. |
+| &nbsp;&nbsp;↳ [`print_traversal_tree()`](graphs/representation.py#L389) | Print a depth-first tree of a graph, annotated with traversal... |

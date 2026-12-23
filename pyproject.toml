@@ -21,6 +21,8 @@ ignore = [
   "INP001",  # flat topic dirs are intentionally not packages
   "PLR2004", # magic values are fine in demos
   "S101",    # assert is fine for demo sanity checks
+  "TD002",   # solo project doesn't need todo author
+  "TD003",   # solo project doesn't need todo issue links
 ]
 
 [tool.ruff.lint.pydocstyle]

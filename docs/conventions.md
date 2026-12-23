@@ -1,6 +1,7 @@
 # Coding Conventions
 
-[Home](/README.md) · [Full Index](INDEX.md) · [Workflow](docs/workflow.md) · [Conventions](docs/conventions.md) · [Cheatsheet](docs/cheatsheet.md)
+[Home](/README.md) · [Full Index](INDEX.md) · [Concepts](/docs/concepts/README.md) · [Workflow](docs/workflow.md) ·
+[Conventions](docs/conventions.md) · [Cheatsheet](docs/cheatsheet.md)
 
 Style, typing, documentation, and presentation standards used across the cookbook modules.
 

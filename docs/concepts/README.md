@@ -6,8 +6,8 @@ section: concepts
 
 # Concepts
 
-[Home](../../README.md) · [Full Index](../../INDEX.md) · [Workflow](../workflow.md) ·
-[Conventions](../conventions.md) · [Cheatsheet](../cheatsheet.md)
+[Home](/README.md) · [Full Index](INDEX.md) · [Concepts](/docs/concepts/README.md) · [Workflow](docs/workflow.md) ·
+[Conventions](docs/conventions.md) · [Cheatsheet](docs/cheatsheet.md)
 
 Background reading for the cookbook. These guides explain what a data structure or algorithm is, how it can be
 represented, and when to choose it. The runnable implementations live in the topic directories.

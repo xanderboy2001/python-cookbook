@@ -1,7 +1,7 @@
 # Data Structure & Graph Cheatsheet
 
-[Home](/README.md) · [Full Index](INDEX.md) · [Workflow](docs/workflow.md) · [Conventions](docs/conventions.md) · [Cheatsheet](docs/cheatsheet.md)
-
+[Home](/README.md) · [Full Index](INDEX.md) · [Concepts](/docs/concepts/README.md) · [Workflow](docs/workflow.md) ·
+[Conventions](docs/conventions.md) · [Cheatsheet](docs/cheatsheet.md)
 Quick reference for choosing grid, adjacency list, and adjacency matrix representations.
 
 ---

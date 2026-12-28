@@ -3,7 +3,7 @@ revision = 5
 requires-python = ">=3.10"
 
 [options]
-exclude-newer = "2026-12-14T15:03:13.71857Z"
+exclude-newer = "2026-12-27T03:43:19.298521588Z"
 
 [[package]]
 name = "fastjsonschema"
@@ -139,9 +139,9 @@ store = [
 
 [[package]]
 name = "validate-pyproject-schema-store"
-version = "2026.12.13"
+version = "2026.12.24"
 source = { registry = "https://pypi.org/simple/" }
-sdist = { url = "https://files.pythonhosted.org/packages/ff/c6/d3b583f6a34c5b1771d6ec42111b6298b5d07baea93d525703262bbc0673/validate_pyproject_schema_store-2026.12.13.tar.gz", hash = "sha256:44b532bf418fc6fea7ea71e909416a60fe6567eb904e9aee0a38ac19de57752c", size = 262451, upload-time = "2026-12-13T23:45:27.406Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/aa/d2/d4be74ba73cb3a23b2891c2d9c17b77a1a34b05db54eb723e5478e63e02e/validate_pyproject_schema_store-2026.12.24.tar.gz", hash = "sha256:ac80653f972f74228fc16a39bcf9977c9762ae133aa1f849a526d4a68f075eb5", size = 275208, upload-time = "2026-12-24T15:41:49.787Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f2/6d/5237b3f21e251319a9f38f6ec331aa2efb84af38a0dc7068e22fac082ebb/validate_pyproject_schema_store-2026.12.13-py3-none-any.whl", hash = "sha256:cc55fd92c33a4e3b8c18ae6864d617cfb2b5680dbbf000c5e78700656e009203", size = 268272, upload-time = "2026-12-13T23:45:25.875Z" },
+    { url = "https://files.pythonhosted.org/packages/1d/6d/77b35302065cda6d727bcf036dc4c11e0121f258f02327f00416f44e522e/validate_pyproject_schema_store-2026.12.24-py3-none-any.whl", hash = "sha256:85cd310e6c630b579dfd0e0a5a6b92f7e500bb06bef252077bcc0d338672fc71", size = 282363, upload-time = "2026-12-24T15:41:47.814Z" },
 ]

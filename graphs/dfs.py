@@ -94,7 +94,79 @@ def adjacency_list_traversal_dfs_recursive[T: Hashable](
     return order
 
 
+def adjacency_list_traversal_dfs_iterative[T: Hashable](
+    adj: AdjacencyList[T], start: T
+) -> list[T]:
+    """Traverse an adjacency list depth-first using an explicit stack.
+
+    Meta:
+        Kind: core
+        Target: adjacency-list
+
+    Complexity:
+        Time: O(V + E)
+        Space: O(V + E)
+
+    Args:
+        adj: Adjacency list mapping each vertex to outgoing neighbors.
+        start: Starting vertex.
+
+    Returns:
+        Vertices visited in DFS pre-order from `start`.
+    """
+    visited: set[T] = set()
+    stack: list[T] = [start]
+    order: list[T] = []
+
+    while stack:
+        current = stack.pop()
+        if current not in visited:
+            visited.add(current)
+            order.append(current)
+            stack.extend(reversed(adj.get(current, [])))
+
+    return order
+
+
 # --- Demo / instrumentation layer ---
+
+
+def _adjacency_list_traversal_dfs_iterative_demo[T: Hashable](
+    adj: AdjacencyList[T], start: T
+) -> list[T]:
+    demo_log.info(
+        f"Starting iterative DFS across "
+        f"{len(adj)} vertex/vertices from {start!r}.",
+        pause=True,
+    )
+
+    visited: set[T] = set()
+    stack: list[T] = [start]
+    order: list[T] = []
+    demo_log.trace(f"Initialized visited={visited!r} and stack={stack!r}.")
+
+    step = 0
+    while stack:
+        step += 1
+        current = stack.pop()
+        demo_log.debug(f"Step {step}: popped {current!r}", pause=True)
+
+        if current in visited:
+            demo_log.trace(
+                f"Step {step}: skipping {current!r}: already visited."
+            )
+            continue
+        visited.add(current)
+        order.append(current)
+        neighbors = list(reversed(adj.get(current, [])))
+        stack.extend(neighbors)
+        demo_log.debug(f"Step {step}: pushed {neighbors!r} (stack={stack!r}).")
+
+    demo_log.info(
+        f"Completed adjacency-list DFS: visited {len(order)} "
+        f"vertex/vertices in {step} step(s)."
+    )
+    return order
 
 
 def _adjacency_list_traversal_dfs_recursive_demo[T: Hashable](
@@ -170,16 +242,36 @@ def _main() -> None:
     console = Console()
 
     print_adjacency_list(adj_list, console)
-    dfs_order = _adjacency_list_traversal_dfs_recursive_demo(
+    dfs_order_recursive = _adjacency_list_traversal_dfs_recursive_demo(
         adj=adj_list, node=start
     )
-    assert dfs_order == adjacency_list_traversal_dfs_recursive(
+    assert dfs_order_recursive == adjacency_list_traversal_dfs_recursive(
         adj=adj_list, node=start
     )
     print_traversal_tree(
-        adj_list, start, dfs_order, title="DFS", console=console
+        adj_list,
+        start,
+        dfs_order_recursive,
+        title="DFS (Recursive)",
+        console=console,
     )
-    console.print({"dfs_order": dfs_order})
+    dfs_order_iterative = _adjacency_list_traversal_dfs_iterative_demo(
+        adj=adj_list, start=start
+    )
+    assert dfs_order_iterative == adjacency_list_traversal_dfs_iterative(
+        adj=adj_list, start=start
+    )
+    print_traversal_tree(
+        adj_list,
+        start,
+        dfs_order_iterative,
+        title="DFS (Iterative)",
+        console=console,
+    )
+    console.print({
+        "dfs_order_recursive": dfs_order_recursive,
+        "dfs_order_iterative": dfs_order_iterative,
+    })
 
 
 if __name__ == "__main__":

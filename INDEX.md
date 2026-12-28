@@ -12,6 +12,7 @@
 | &nbsp;&nbsp;↳ [`adjacency_matrix_traversal_bfs()`](graphs/bfs.py#L147) | core | O(V^2) / O(V) | Traverse an adjacency matrix graph in BFS order from `start`. |
 | **[dfs.py](graphs/dfs.py)** | traversal | O(V + E) for adjacency-list traversal / O(V) for visited tracking, recursion stack, and visit order | Depth-first search (DFS) traversal for graphs. |
 | &nbsp;&nbsp;↳ [`adjacency_list_traversal_dfs_recursive()`](graphs/dfs.py#L58) | core | O(V + E) / O(V) | Traverse an adjacency list depth-first from `node`. |
+| &nbsp;&nbsp;↳ [`adjacency_list_traversal_dfs_iterative()`](graphs/dfs.py#L97) | core | O(V + E) / O(V + E) | Traverse an adjacency list depth-first using an explicit stack. |
 | **[dijkstra.py](graphs/dijkstra.py)** | - | - | Find shortest distances from one node using Dijkstra's algorithm. |
 | &nbsp;&nbsp;↳ [`dijkstra()`](graphs/dijkstra.py#L18) | core | - | Compute shortest distances from `start` to reachable vertices. |
 | **[representation.py](graphs/representation.py)** | - | - | Convert a character grid into adjacency list and matrix representations. |

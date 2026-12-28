@@ -1,12 +1,17 @@
 """Generate INDEX.md from module and function docstrings.
 
 Usage:
-    uv run scripts/generate_index.py            # write INDEX.md
-    uv run scripts/generate_index.py --check    # exit 1 if out of date
+    mise run index          # write INDEX.md
+    mise run index:check    # exit 1 if out of date
+    mise run index:diff     # print unified diff
+    mise run index:check-ci # run check with no output
 """
 
+import argparse
 import ast
+import difflib
 import errno
+import re
 import shutil
 import subprocess
 import sys
@@ -20,6 +25,9 @@ EXCLUDED_DIRS = {"_template", "scripts", "docs"}
 EXCLUDED_FUNCS = {"main"}
 MAX_SUMMARY_LEN = 64
 
+_SECTION_RE = re.compile(r"^([A-Za-z][A-Za-z0-9 _/-]*):\s*$")
+_KV_RE = re.compile(r"^([A-Za-z][A-Za-z0-9 _-]*):\s*(.+)$")
+
 
 @dataclass(frozen=True, slots=True)
 class FuncEntry:
@@ -28,6 +36,8 @@ class FuncEntry:
     name: str
     lineno: int
     summary: str
+    kind: str
+    complexity: str
 
 
 @dataclass(frozen=True, slots=True)
@@ -37,6 +47,8 @@ class Entry:
     topic: str
     path: Path
     summary: str
+    pattern: str
+    complexity: str
     functions: tuple[FuncEntry, ...]
 
 
@@ -68,6 +80,70 @@ def topic_files() -> list[Path]:
         and not p.parent.name.startswith((".", "_"))
         and p.parent.name not in EXCLUDED_DIRS
     )
+
+
+def parse_sections(doc: str | None) -> dict[str, dict[str, str]]:
+    """Parse indented `Key: Value` sections from a docstring.
+
+    Args:
+        doc: Raw docstring text.
+
+    Returns:
+        Mapping of section name to parsed key-value pairs.
+    """
+    sections: dict[str, dict[str, str]] = {}
+    if doc is None:
+        return sections
+
+    current_section: str | None = None
+    for raw_line in doc.splitlines()[1:]:
+        line = raw_line.strip()
+        if not line:
+            continue
+        sec_match = _SECTION_RE.match(line)
+        if sec_match is not None and not raw_line.startswith((
+            "        ",
+            "\t\t",
+        )):
+            current_section = str(sec_match.group(1))
+            sections.setdefault(current_section, {})
+            continue
+        if current_section is not None and raw_line.startswith(("    ", "\t")):
+            kv_match = _KV_RE.match(line)
+            if kv_match:
+                key, value = (
+                    kv_match.group(1).strip(),
+                    kv_match.group(2).strip(),
+                )
+                sections[current_section][key] = value
+        else:
+            current_section = None
+
+    return sections
+
+
+def format_complexity(sections: dict[str, dict[str, str]]) -> str:
+    """Extract a compact complexity string from parsed docstring sections.
+
+    Args:
+        sections: Parsed docstring sections.
+
+    Returns:
+        Compact time/space summary or `—`.
+    """
+    comp = sections.get("Complexity", {})
+    time_c = comp.get("Time")
+    space_c = comp.get("Space")
+    has_time = time_c is not None and time_c != ""
+    has_space = space_c is not None and space_c != ""
+    if has_time and has_space:
+        return f"{time_c} / {space_c}"
+    if has_time:
+        return time_c
+    if has_space:
+        return space_c
+    meta_c = sections.get("Meta", {}).get("Complexity")
+    return meta_c or "-"
 
 
 def summarize(doc: str | None, width: int = MAX_SUMMARY_LEN) -> str:
@@ -102,9 +178,15 @@ def parse_functions(tree: ast.Module) -> tuple[FuncEntry, ...]:
         if node.name.startswith("_") or node.name in EXCLUDED_FUNCS:
             continue
         func_doc = ast.get_docstring(node)
+        sections = parse_sections(func_doc)
+        kind = sections.get("Meta", {}).get("Kind", "core")
         funcs.append(
             FuncEntry(
-                name=node.name, lineno=node.lineno, summary=summarize(func_doc)
+                name=node.name,
+                lineno=node.lineno,
+                summary=summarize(func_doc),
+                kind=kind,
+                complexity=format_complexity(sections),
             )
         )
     return tuple(funcs)
@@ -127,10 +209,14 @@ def parse_entry(path: Path) -> Entry:
     if doc is None:
         msg = f"{path}: missing module docstring"
         raise SystemExit(msg)
+    sections = parse_sections(doc)
+    meta = sections.get("Meta", {})
     return Entry(
         topic=path.parent.name,
         path=path.relative_to(ROOT),
         summary=doc.splitlines()[0].strip(),
+        pattern=meta.get("Pattern", "-"),
+        complexity=format_complexity(sections),
         functions=parse_functions(tree),
     )
 
@@ -164,44 +250,119 @@ def render(entries: list[Entry]) -> str:
     ]
     for topic in sorted({e.topic for e in entries}):
         lines += [
-            f"## {topic}",
+            f"## {topic.capitalize()}",
             "",
-            "| File | Summary |",
-            "| --- | --- |",
+            "| File | Pattern | Complexity | Summary |",
+            "| --- | --- | --- | --- |",
         ]
         for entry in entries:
             if entry.topic != topic:
                 continue
             rel = entry.path.as_posix()
             lines.append(
-                f"| **[{entry.path.name}]({rel})** | {cell(entry.summary)} |"
+                f"| **[{entry.path.name}]({rel})** "
+                f"| {cell(entry.pattern)} "
+                f"| {cell(entry.complexity)} "
+                f"| {cell(entry.summary)} |"
             )
             for fn in entry.functions:
                 label = f"`{fn.name}()`"
                 target = f"{rel}#L{fn.lineno}"
                 lines.append(
                     f"| &nbsp;&nbsp;↳ [{label}]({target}) "
+                    f"| {cell(fn.kind)} "
+                    f"| {cell(fn.complexity)} "
                     f"| {cell(fn.summary)} |"
                 )
         lines.append("")
     return "\n".join(lines)
 
 
-def main() -> int:
+def build_diff(current: str, expected: str) -> str:
+    """Build a unified diff between current and regenerated INDEX.md.
+
+    Args:
+        current: Existing file content.
+        expected: Newly rendered content.
+
+    Returns:
+        Unified diff string.
+    """
+    return "".join(
+        difflib.unified_diff(
+            current.splitlines(keepends=True),
+            expected.splitlines(keepends=True),
+            fromfile="INDEX.md (current)",
+            tofile="INDEX.md (regenerated)",
+        )
+    )
+
+
+def parse_args(argv: list[str]) -> argparse.Namespace:
+    """Parse CLI arguments.
+
+    Args:
+        argv: Command-line arguments excluding program name.
+
+    Returns:
+        Parsed argument namespace.
+    """
+    parser = argparse.ArgumentParser(
+        description="Generate or verify INDEX.md from docstrings."
+    )
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Exit 1 if INDEX.md is out of date.",
+    )
+    parser.add_argument(
+        "--diff",
+        action="store_true",
+        help="Print unified diff of pending INDEX.md changes.",
+    )
+    parser.add_argument(
+        "--no-prompt",
+        action="store_true",
+        help="Do not prompt interactively on --check mismatch.",
+    )
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
     """Write or verify INDEX.md.
 
     Returns:
         Process exit code.
     """
+    args = parse_args(sys.argv[1:] if argv is None else argv)
     entries = [parse_entry(p) for p in topic_files()]
     content = render(entries)
-    if "--check" in sys.argv[1:]:
-        if not INDEX.exists() or INDEX.read_text(encoding="utf-8") != content:
-            sys.stderr.write(
-                "INDEX.md is out of date; run `mise run index`.\n",
-            )
-            return 1
+    existing = INDEX.read_text(encoding="utf-8") if INDEX.exists() else ""
+    in_sync = INDEX.exists() and existing == content
+
+    if args.diff:
+        if in_sync:
+            sys.stdout.write("INDEX.md is already in sync.\n")
+            return 0
+        sys.stdout.write(build_diff(existing, content))
         return 0
+
+    if args.check:
+        if in_sync:
+            return 0
+        sys.stderr.write("INDEX.md is out of date; run `mise run index`.\n")
+        if not args.no_prompt and sys.stdin.isatty():
+            reply = (
+                input(
+                    "Preview changes that will be made on next regen? [y/N] "
+                )
+                .strip()
+                .lower()
+            )
+            if reply in {"y", "yes"}:
+                sys.stdout.write(build_diff(existing, content))
+        return 1
+
     INDEX.write_text(content, encoding="utf-8")
     sys.stdout.write(
         f"Wrote {INDEX.relative_to(ROOT)} ({len(entries)} entries)\n"

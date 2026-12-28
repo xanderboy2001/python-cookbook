@@ -1,7 +1,13 @@
-"""<One-line summary pulled into INDEX.md>.
+"""<One-line summary pulled into INDEX.md and page title>.
 
-How it works:
-    <2-4 lines on the core mechanism and data structures used.>
+Meta:
+    Topic: <graphs>
+    Pattern: <shortest-path | traversal | representation>
+    Complexity: Time O(<...>), Space O(<...>)
+    Stability: <core-copyable>
+
+Summary:
+    <2-4 sentences explaining the algorithm, invariants, and trade-offs.>
 
 Complexity:
     Time:   O(<...>)
@@ -14,12 +20,12 @@ When to use:
 Invariants / assumptions:
     - <Input/state guarantees that must hold true.>
 
-Failure modes / edge cases:
+Edge cases:
     - <Empty input, unreachable goal, negative weights, etc.>
 
 Adapting:
     - <How to tweak for a variant, e.g. 8-way grid, weighted edges.>
 
 Usage:
-    mise run play:debug <topic>/<file>.py
+    mise run play:trace <topic>/<file>.py
 """

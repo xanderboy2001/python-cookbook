@@ -1,101 +1,186 @@
-"""Depth-first search (DFS) traversal of a graph stored as an adjacency list.
+"""Depth-first search (DFS) traversal for graphs.
 
-This module provides a recursive DFS that visits every vertex reachable from a
-starting vertex, following neighbors in the order the adjacency list stores
-them. It works with any hashable vertex type, and progress is reported through
-`demo_log`. The traversal does not return the visit order; callers can pass in
-their own `visited` set to collect the reached vertices.
+Meta:
+    Topic: graphs
+    Pattern: traversal
+    Complexity: Time O(V + E), Space O(V)
+    Stability: core-copyable
 
-Public functions:
-    adjacency_list_traversal_dfs_recursive: Traverse an adjacency list
-        depth-first from a given vertex.
+Summary:
+    Implements recursive depth-first search over adjacency lists with a
+    copy-pasteable core function paired with a private demo function that
+    mirrors the traversal while emitting verbose `info`, `debug`, and `trace`
+    logs.
 
-Typical usage example:
+Complexity:
+    Time: O(V + E) for adjacency-list traversal
+    Space: O(V) for visited tracking, recursion stack, and visit order
 
-    visited: set[tuple[int, int]] = set()
-    adjacency_list_traversal_dfs_recursive(
-        adj=_examples.SMALL_ADJ, node=(0, 0), visited=visited
-    )
+When to use:
+    - Exploring deep branches, topological ordering, cycle detection, or
+      enumerating connected components.
+    - Prefer BFS when unweighted shortest paths or level-by-level order is
+      required.
 
-When run as a script, the module traverses `_examples.SMALL_ADJ` starting at
-vertex `(0, 0)`.
+Invariants:
+    - Vertices are added to the shared `visited` set before recursing so each
+      reachable vertex is expanded at most once.
+    - Recursion depth is bounded by the number of vertices in the active
+      component.
+
+Edge cases:
+    - Disconnected graphs, isolated vertices with no outgoing edges,
+      self-loops, and cycles.
+
+Adapting:
+    - Pass a pre-populated `visited` set to continue traversal across
+      disconnected components.
+    - Convert to an iterative stack if recursion limits are a concern.
+
+Usage:
+    mise run play:trace graphs/dfs.py
 """
 
 from collections.abc import Hashable
-from typing import TYPE_CHECKING
+
+from rich.console import Console
 
 from _shared import demo_log
-
-if TYPE_CHECKING:
-    from graphs.representation import AdjacencyList, Coord
-
 from graphs import _examples
+from graphs.representation import print_adjacency_list, print_traversal_tree
+
+# --- Copy-pastable core types & algorithms ---
+
+type Coord = tuple[int, int]
+type AdjacencyList[V: Hashable] = dict[V, list[V]]
 
 
 def adjacency_list_traversal_dfs_recursive[T: Hashable](
     adj: AdjacencyList[T],
     node: T,
     visited: set[T] | None = None,
-    step: int = 0,
-) -> None:
-    """Traverse an adjacency list depth-first from `node` using recursion.
+) -> list[T]:
+    """Traverse an adjacency list depth-first from `node`.
+
+    Meta:
+        Kind: core
+        Target: adjacency-list
+
+    Complexity:
+        Time: O(V + E)
+        Space: O(V)
 
     Args:
-        adj: Adjacency list mapping each vertex to its outgoing neighbors.
-        node: Starting vertex for the current recursive call.
-        visited: Mutable set tracking vertices already visited in this run.
-        step: Current traversal step counter (`0` on the initial call).
+        adj: Adjacency list mapping each vertex to outgoing neighbors.
+        node: Starting vertex for this recursive call.
+        visited: Optional mutable set tracking vertices already visited.
 
-    Time Complexity:
-        O(V + E) in the worst case, visiting each reachable vertex once and
-        inspecting its outgoing edges.
-
-    Space Complexity:
-        O(V) for the `visited` set and recursion call stack in the worst
-        case (such as linear chain of V vertices).
+    Returns:
+        Vertices visited in DFS pre-order from `node`.
     """
+    seen: set[T] = set() if visited is None else visited
+    seen.add(node)
+    order: list[T] = [node]
+
+    for neighbor in adj.get(node, []):
+        if neighbor in seen:
+            continue
+        order.extend(
+            adjacency_list_traversal_dfs_recursive(
+                adj=adj, node=neighbor, visited=seen
+            )
+        )
+
+    return order
+
+
+# --- Demo / instrumentation layer ---
+
+
+def _adjacency_list_traversal_dfs_recursive_demo[T: Hashable](
+    adj: AdjacencyList[T],
+    node: T,
+    visited: set[T] | None = None,
+    step: int = 0,
+    depth: int = 0,
+) -> list[T]:
     if step == 0:
         demo_log.info(
-            "Starting recursive DFS traversal on adjacency-list across "
-            f"{len(adj)} vertices from {node!r}.",
+            "Starting recursive DFS across "
+            f"{len(adj)} vertex/vertices from {node!r}.",
             pause=True,
         )
 
     step += 1
-
-    # Materialize visited set so clalers do not have to pass them.
-    if visited is None:
-        demo_log.trace("No `visited` set provided: initializing an empty set.")
-        visited: set[T] = set()
-
+    seen: set[T] = set() if visited is None else visited
     neighbors = adj.get(node, [])
-    visited.add(node)
+    seen.add(node)
+    order: list[T] = [node]
+
+    demo_log.trace(
+        f"Step {step} (depth={depth}): initialized visited_count={len(seen)} "
+        f"at {node!r}."
+    )
     demo_log.debug(
-        f"Step {step}: visited {node} with {len(neighbors)} "
-        f"neighbor(s) (visited count={len(visited)}).",
+        f"Step {step} (depth={depth}): visiting {node!r} "
+        f"(neighbors={len(neighbors)}, order={order!r}).",
         pause=True,
     )
 
     for neighbor in neighbors:
-        if neighbor in visited:
+        demo_log.trace(
+            f"Step {step} (depth={depth}): inspecting edge {node!r} -> "
+            f"{neighbor!r}."
+        )
+        if neighbor in seen:
             demo_log.trace(
-                f"Step {step}: skipping neighbor {neighbor!r} of "
-                f"{node!r}: already visited."
+                f"Step {step} (depth={depth}): skipping {neighbor!r}: "
+                "already visited."
             )
             continue
 
         demo_log.info(
-            f"Step {step}: recursing from {node!r} to {neighbor!r} "
-            f"(step={step}, visited_count={len(visited)})."
+            f"Step {step} (depth={depth}): descending {node!r} -> "
+            f"{neighbor!r}."
         )
-        adjacency_list_traversal_dfs_recursive(
-            adj=adj, node=neighbor, visited=visited, step=step
+        sub_order = _adjacency_list_traversal_dfs_recursive_demo(
+            adj=adj, node=neighbor, visited=seen, step=step, depth=depth + 1
+        )
+        step += len(sub_order)
+        order.extend(sub_order)
+        demo_log.debug(
+            f"Step {step} (depth={depth}): returned from {neighbor!r} "
+            f"to {node!r} (visited_count={len(seen)})."
         )
 
-    demo_log.info(f"Step {step}: finished exploring neighbors of {node!r}.")
+    demo_log.trace(
+        f"Step: {step} (depth={depth}): finished exploring {node!r} "
+        f"(subtree_size={len(order)})."
+    )
+    if depth == 0:
+        demo_log.info(
+            f"Completed recursive DFS: visited {len(order)} vertex/vertices."
+        )
+    return order
+
+
+def _main() -> None:
+    adj_list: AdjacencyList[Coord] = _examples.SMALL_ADJ
+    start: Coord = (0, 0)
+    console = Console()
+
+    print_adjacency_list(adj_list, console)
+    dfs_order = _adjacency_list_traversal_dfs_recursive_demo(
+        adj=adj_list, node=start
+    )
+    assert dfs_order == adjacency_list_traversal_dfs_recursive(
+        adj=adj_list, node=start
+    )
+    print_traversal_tree(
+        adj_list, start, dfs_order, title="DFS", console=console
+    )
+    console.print({"dfs_order": dfs_order})
 
 
 if __name__ == "__main__":
-    adj_list = _examples.SMALL_ADJ
-    start: Coord = (0, 0)
-    adjacency_list_traversal_dfs_recursive(adj=adj_list, node=start)
+    _main()

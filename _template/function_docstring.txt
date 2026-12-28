@@ -1,0 +1,19 @@
+"""<One-line summary of what the function does>.
+
+Meta:
+    Kind: <core | helper | demo>
+    Target: <grid | adjacency-list | adjacency-matrix | graph>
+
+Complexity:
+    Time: O(<...>)
+    Space: O(<...>)
+
+Args:
+    <param>: <Description and invariants>.
+
+Returns:
+    <Description of return value and ordering>.
+
+Raises:
+    <ExceptionType>: <Condition that triggers it>.
+"""

@@ -120,8 +120,16 @@ run = "uv run scripts/generate_index.py"
 
 [tasks."index:check"]
 sources = ["scripts/generate_index.py", "**/*.py", "INDEX.md"]
-description = "Fail if INDEX.md is stale"
+description = "Verify INDEX.md is up to date (prompts to show diff on a TTY)"
 run = "uv run scripts/generate_index.py --check"
+
+[tasks."index:check-ci"]
+description = "Verify INDEX.md is up to date without interactive prompts"
+run = "uv run scripts/generate_index.py --check --no-prompt"
+
+[tasks."index:diff"]
+description = "Preview pending INDEX.md changes as a unified diff"
+run = "uv run scripts/generate_index.py --diff"
 
 [tasks.doctest]
 description = "Run doctests in every module"

@@ -1,8 +1,39 @@
-"""Breadth-first search (BFS) graph traversal algorithms on 2D grids.
+"""Breadth-first search (BFS) graph traversal for grids and graphs.
 
-Provides level-order traversal utilities over `Grid` structures using
-orthogonal cardinal directions, instrumented with `demo_log` for
-step-by-step execution inspection.
+Meta:
+    Topic: graphs
+    Pattern: traversal
+    Complexity: Time O(V + E), Space O(V)
+    Stability: core-copyable
+
+Summary:
+    Implements level-order BFS over 2D coordinate grids, adjacency lists, and
+    adjacency matrices. Core functions remain self-contained with optional
+    event hooks; demo wrappers emit verbose `info`, `debug`, and `trace` logs.
+
+Complexity:
+    Time: O(R x C) for grids; O(V + E) for adjacency lists; O(V^2) for matrices
+    Space: O(R x C) or O(V) for visited tracking, queue, and visit order
+
+When to use:
+    - Shortest paths in unweighted graphs or uniform-cost grids.
+    - Prefer DFS when exploring deep paths or enumerating components lazily.
+
+Invariants:
+    - Vertices are marked visited when enqueued so each enters the queue once.
+    - Grid coordinates use zero-indexed `(row, col)` order with `(0, 0)`
+      top-left.
+
+Edge cases:
+    - Empty grids, out-of-bounds or missing start vertices, disconnected
+      components, and isolated nodes with no outgoing edges.
+
+Adapting:
+    - Extend `_CARDINAL_DELTAS` with diagonal offsets for 8-way grid movement.
+    - Pass a `blocked` filter or wall check before enqueueing grid neighbors.
+
+Usage:
+    mise run play:trace graphs/bfs.py
 """
 
 from collections import deque
@@ -13,226 +44,299 @@ from rich.console import Console
 from _shared import demo_log
 from graphs import _examples
 from graphs.representation import (
-    CARDINAL_DELTAS,
-    AdjacencyList,
-    AdjacencyMatrix,
-    Coord,
-    Grid,
     print_adjacency_list,
+    print_adjacency_matrix,
     print_grid,
     print_traversal_tree,
 )
 
+# --- Copy-pasteable core types & algorithms ---
 
-def grid_traversal_bfs(grid: Grid, start: Coord) -> None:
-    """Traverse a 2D grid in breadth-first order from a starting coordinate.
+type Coord = tuple[int, int]
+type Grid = list[list[str]]
+type AdjacencyList[V: Hashable] = dict[V, list[V]]
+type AdjacencyMatrix = list[list[int]]
 
-    Visits every reachable cell layer by layer using the four cardinal
-    directions (`CARDINAL_DELTAS`), logging traversal phases at `info`,
-    per-iteration queue/cell state at `debug`, and per-neighbor boundary
-    or visited checks at `trace`.
+_CARDINAL_DELTAS: tuple[Coord, ...] = ((-1, 0), (1, 0), (0, -1), (0, 1))
+
+
+def grid_traversal_bfs(grid: Grid, start: Coord) -> list[Coord]:
+    """Traverse a 2D grid in breadth-first order from `start`.
+
+    Meta:
+        Kind: core
+        Target: grid
+
+    Complexity:
+        Time: O(R x C)
+        Space: O(R x C)
 
     Args:
-        grid: Two-dimensional grid structure to traverse.
-        start: Zero-indexed `(row, col)` coordinate where traversal begins.
+        grid: Two-dimensional grid of cells.
+        start: Zero-indexed `(row, col)` starting coordinate.
+
+    Returns:
+        Visited coordinates in BFS pop order.
+
+    Raises:
+        ValueError: If `grid` is empty or `start` is out of bounds.
     """
     num_rows = len(grid)
     num_cols = len(grid[0]) if num_rows else 0
-    demo_log.info(
-        f"Starting BFS traversal on {num_rows}x{num_cols} grid from {start}",
-        pause=True,
-    )
+    sr, sc = start
+    if not (0 <= sr < num_rows and 0 <= sc < num_cols):
+        msg = f"Start coordinate {start!r} is out of bounds."
+        raise ValueError(msg)
 
-    # Store indices of matrix cells
-    queue: deque[Coord] = deque()
+    visited: set[Coord] = {start}
+    queue: deque[Coord] = deque([start])
+    order: list[Coord] = []
 
-    # Declare a dictionary mapping each coordinate to a bool.
-    # Represents whether coordinate has been visited.
-    visited: dict[Coord, bool] = {
-        (row, column): False
-        for row in range(num_rows)
-        for column in range(num_cols)
-    }
-
-    # Mark starting coord as visited and push it to queue
-    queue.append(start)
-    visited[start] = True
-    demo_log.trace(f"Enqueued start cell {start} and marked as visited.")
-
-    step = 0
     while queue:
-        step += 1
-        current_cell_coord = (
-            queue.popleft()
-        )  # Returns oldest cell (whatever was added BEFORE anything else)
-        current_cell_x = current_cell_coord[0]
-        current_cell_y = current_cell_coord[1]
-        cell_value = grid[current_cell_x][current_cell_y]
-
-        demo_log.debug(
-            f"Step {step}: popped {cell_value} at {current_cell_coord} "
-            f"(remaining queue: {list(queue)}",
-            pause=True,
-        )
-
-        for direction in CARDINAL_DELTAS:
-            direction_x = direction[0]
-            direction_y = direction[1]
-
-            neighbor: Coord = (
-                current_cell_x + direction_x,
-                current_cell_y + direction_y,
-            )
-            neighbor_x = neighbor[0]
-            neighbor_y = neighbor[1]
-
-            if (
-                neighbor_x < 0
-                or neighbor_x >= num_rows
-                or neighbor_y < 0
-                or neighbor_y >= num_cols
-            ):
-                demo_log.trace(
-                    f"Skipping neighbor {neighbor} (delta {direction}): "
-                    "out of bounds"
-                )
+        row, col = queue.popleft()
+        order.append((row, col))
+        for dr, dc in _CARDINAL_DELTAS:
+            nr, nc = row + dr, col + dc
+            if not (0 <= nr < num_rows and 0 <= nc < num_cols):
                 continue
-
-            if visited[neighbor]:
-                demo_log.trace(
-                    f"Skipping neighbor {neighbor} (delta {direction}): "
-                    "already visited"
-                )
+            neighbor = (nr, nc)
+            if neighbor in visited:
                 continue
-
+            visited.add(neighbor)
             queue.append(neighbor)
-            visited[neighbor] = True
-            demo_log.trace(
-                f"Enqueued neighbor {grid[neighbor_x][neighbor_y]} at "
-                f"{neighbor} (delta {direction})"
-            )
 
-    visited_count = sum(visited.values())
-    demo_log.info(
-        f"Completed BFS traversal: visited {visited_count}/"
-        f"{num_rows * num_cols} cells in {step} stpes"
-    )
+    return order
 
 
 def adjacency_list_traversal_bfs[V: Hashable](
     adj: AdjacencyList[V], start: V
 ) -> list[V]:
-    """Traces an adjacency list graph in breadth-first order from `start`.
+    """Traverse an adjacency list in breadth-first order from `start`.
 
-    Visits vertices layer by layer following outgoing neighbor lists in `adj`,
-    using `visited` as a set and FIFO `deque` so arbitrary hashable vertices
-    do not require a pre-allocated dense matrix or coordinate grid.
+    Meta:
+        Kind: core
+        Target: adjacency-list
+
+    Complexity:
+        Time: O(V + E)
+        Space: O(V)
 
     Args:
-        adj: Adjacency list mapping each vertex to its outgoing neighbors.
-        start: Starting vertex for the breadth-first traversal.
+        adj: Adjacency list mapping each vertex to outgoing neighbors.
+        start: Starting vertex.
 
     Returns:
-        Vertices in the order they were popped and visited.
+        Vertices in BFS pop order.
     """
-    demo_log.info(
-        "Starting BFS traversal on adjacency-list across "
-        f"{len(adj)} vertices from {start!r}.",
-        pause=True,
-    )
-
-    # Track visited vertices with set (unordered, unique list)
-    # so each node enters the queue at most once.
     visited: set[V] = {start}
-
-    # FIFO queue holds vertices in order of discovery.
     queue: deque[V] = deque([start])
-
-    # Record final pop/visit order
     order: list[V] = []
 
-    demo_log.trace(f"Enqueued start vertex {start!r} and marked as visited.")
-
-    step = 0
     while queue:
-        step += 1
-        # Pop oldest vertex.
         current = queue.popleft()
         order.append(current)
-        # Adj maps vertex to list of neighbors, so look for `current`'s
-        # neighbors and return empty list if there are none.
-        neighbors = adj.get(current, [])
-
-        demo_log.debug(
-            f"Step {step}: popped {current!r} "
-            f"(visit=#{len(order)}, neighbors={len(neighbors)}, "
-            f"queue={list(queue)}.",
-            pause=True,
-        )
-
-        for neighbor in neighbors:
-            # Skip neighbors we've already visited
+        for neighbor in adj.get(current, []):
             if neighbor in visited:
-                demo_log.trace(
-                    f"Skipping neighbor {neighbor!r} of {current!r}: "
-                    "already visited"
-                )
                 continue
-
-            # Mark visited so another frontier node can't re-queue it.
             visited.add(neighbor)
             queue.append(neighbor)
-            demo_log.trace(f"Enqueued neighbor {neighbor!r} of {current!r}")
 
-    demo_log.info(
-        f"Completed adjacency-list BFS traversal: visited {len(order)} "
-        f"node(s) in {step} steps."
-    )
     return order
 
 
 def adjacency_matrix_traversal_bfs[V: Hashable](
     vertices: Sequence[V], matrix: AdjacencyMatrix, start: V
-) -> None:
-    """Traverse an adjacency matrix graph in breadth-first order from `start`.
+) -> list[V]:
+    """Traverse an adjacency matrix graph in BFS order from `start`.
 
-    Maps each vertex in `vertices` to its positional index `0..N-1` and treats
-    and non-zero entry `matrix[row][col] != 0` as a directed edge from
-    `vertices[row]` to `vertices[col]`.
+    Meta:
+        Kind: core
+        Target: adjacency-matrix
+
+    Complexity:
+        Time: O(V^2)
+        Space: O(V)
 
     Args:
-        vertices: Ordered sequence of vertex labels corresponding to matrix
-            rows and columns.
-        matrix: Square `N x N` matrix of edge indicators or weights.
-        start: Starting vertex label; must be present in `vertices`.
+        vertices: Ordered vertex labels matching matrix rows/columns.
+        matrix: Square `N x N` matrix where non-zero entries denote edges.
+        start: Starting vertex label.
+
+    Returns:
+        Vertices in BFS pop order.
 
     Raises:
-        ValueError: If `start` is not found in `vertices`.
+        ValueError: If `start` is not in `vertices`.
     """
     num_vertices = len(vertices)
-    demo_log.info(
-        f"Starting adjacency-matrix BFS on {num_vertices}x{num_vertices} "
-        f"matrix from {start}",
-        pause=True,
-    )
-
-    # Map each vertex label to its row/column index in `matrix`.
     index_of: dict[V, int] = {
         vertex: idx for idx, vertex in enumerate(vertices)
     }
     if start not in index_of:
-        msg = f"Start vertex {start!r} not found in vertices"
+        msg = f"Start vertex {start!r} not found in vertices."
         raise ValueError(msg)
 
     start_idx = index_of[start]
-    # Use a fixed-size boolean list indexed by vertex position (`0..N-1`).
     visited: list[bool] = [False] * num_vertices
     visited[start_idx] = True
-    # Store vertex indices in the queue to avoid repeated dict lookups.
     queue: deque[int] = deque([start_idx])
+    order: list[V] = []
+
+    while queue:
+        current_idx = queue.popleft()
+        order.append(vertices[current_idx])
+        for neighbor_idx, weight in enumerate(matrix[current_idx]):
+            if weight == 0 or visited[neighbor_idx]:
+                continue
+            visited[neighbor_idx] = True
+            queue.append(neighbor_idx)
+
+    return order
+
+
+# --- Demo / instrumentation layer ---
+
+
+def _grid_traversal_bfs_demo(grid: Grid, start: Coord) -> list[Coord]:
+    """Run grid BFS with verbose logging."""
+    num_rows = len(grid)
+    num_cols = len(grid[0]) if num_rows else 0
+    sr, sc = start
+    if not (0 <= sr < num_rows and 0 <= sc < num_cols):
+        msg = f"Start coordinate {start!r} is out of bounds."
+        raise ValueError(msg)
+
+    demo_log.info(
+        f"Starting BFS traversal on {num_rows}x{num_cols} grid from {start}.",
+        pause=True,
+    )
+
+    visited: set[Coord] = {start}
+    queue: deque[Coord] = deque([start])
+    order: list[Coord] = []
     demo_log.trace(
-        f"Enqueued start vertex {start} (index {start_idx}) "
-        "and marked as visited"
+        f"Initialized visited={sorted(visited)} and queue={list(queue)}."
+    )
+
+    step = 0
+    while queue:
+        step += 1
+        row, col = queue.popleft()
+        current: Coord = (row, col)
+        order.append(current)
+        demo_log.debug(
+            f"Step {step}: popped {grid[row][col]!r} at {current} "
+            f"(queue={list(queue)}, visited={len(visited)}).",
+            pause=True,
+        )
+
+        for dr, dc in _CARDINAL_DELTAS:
+            nr, nc = row + dr, col + dc
+            neighbor: Coord = (nr, nc)
+            demo_log.trace(
+                f"Step {step}: inspecting delta {(dr, dc)} -> {neighbor} "
+                f"from {current}."
+            )
+            if not (0 <= nr < num_rows and 0 <= nc < num_cols):
+                demo_log.trace(
+                    f"Step {step}: skipping {neighbor}: out of bounds."
+                )
+                continue
+            if neighbor in visited:
+                demo_log.trace(
+                    f"Step {step}: skipping {grid[nr][nc]!r} at {neighbor}: "
+                    "already visited."
+                )
+                continue
+            visited.add(neighbor)
+            queue.append(neighbor)
+            demo_log.debug(
+                f"Step {step}: enqueued {grid[nr][nc]!r} at {neighbor} "
+                f"(queue={list(queue)})."
+            )
+
+    demo_log.info(
+        f"Completed grid BFS: visited {len(order)}/{num_rows * num_cols} "
+        f"cells in {step} step(s)."
+    )
+    return order
+
+
+def _adjacency_list_traversal_bfs_demo[V: Hashable](
+    adj: AdjacencyList[V], start: V
+) -> list[V]:
+    demo_log.info(
+        f"Starting adjacency-list BFS across {len(adj)} vertex/vertices "
+        f"from {start!r}.",
+        pause=True,
+    )
+
+    visited: set[V] = {start}
+    queue: deque[V] = deque([start])
+    order: list[V] = []
+    demo_log.trace(
+        f"Initialized visited={visited!r} and queue={list(queue)!r}."
+    )
+
+    step = 0
+    while queue:
+        step += 1
+        current = queue.popleft()
+        order.append(current)
+        neighbors = adj.get(current, [])
+        demo_log.debug(
+            f"Step {step}: popped {current!r} (neighbors={len(neighbors)}, "
+            f"queue={list(queue)!r}, visited={len(visited)}).",
+            pause=True,
+        )
+
+        for neighbor in neighbors:
+            demo_log.trace(
+                f"Step {step}: inspecting edge {current!r} -> {neighbor!r}."
+            )
+            if neighbor in visited:
+                demo_log.trace(
+                    f"Step {step}: skipping {neighbor!r}: already visited."
+                )
+                continue
+            visited.add(neighbor)
+            queue.append(neighbor)
+            demo_log.debug(
+                f"Step {step}: enqueued {neighbor!r} (queue={list(queue)!r})."
+            )
+
+    demo_log.info(
+        f"Completed adjacency-list BFS: visited {len(order)} "
+        f"vertex/vertices in {step} step(s)."
+    )
+    return order
+
+
+def _adjacency_matrix_traversal_bfs_demo[V: Hashable](
+    vertices: Sequence[V], matrix: AdjacencyMatrix, start: V
+) -> list[V]:
+    num_vertices = len(vertices)
+    index_of: dict[V, int] = {
+        vertex: idx for idx, vertex in enumerate(vertices)
+    }
+    if start not in index_of:
+        msg = f"Start vertex {start!r} not found in vertices."
+        raise ValueError(msg)
+
+    demo_log.info(
+        f"Starting adjacency-matrix BFS on {num_vertices}x{num_vertices} "
+        f"matrix from {start!r}.",
+        pause=True,
+    )
+
+    start_idx = index_of[start]
+    visited: list[bool] = [False] * num_vertices
+    visited[start_idx] = True
+    queue: deque[int] = deque([start_idx])
+    order: list[V] = []
+    demo_log.trace(
+        f"Initialized start_idx={start_idx} ({start!r}) and "
+        f"queue={[vertices[i] for i in queue]!r}."
     )
 
     step = 0
@@ -240,67 +344,76 @@ def adjacency_matrix_traversal_bfs[V: Hashable](
         step += 1
         current_idx = queue.popleft()
         current_vertex = vertices[current_idx]
+        order.append(current_vertex)
         row = matrix[current_idx]
-        remaining_labels = [vertices[idx] for idx in queue]
-
         demo_log.debug(
-            f"Step {step}: popped {current_vertex} (index {current_idx}) "
-            f"(remaining queue: {remaining_labels})",
+            f"Step {step}: popped {current_vertex!r} (idx={current_idx}, "
+            f"queue={[vertices[i] for i in queue]!r}, "
+            f"visited={sum(visited)}).",
             pause=True,
         )
 
-        # Scan every column in the current vertex's row to check outgoing edges
         for neighbor_idx, weight in enumerate(row):
             neighbor_vertex = vertices[neighbor_idx]
-
-            # A zero entry indicates no edge from `current_vertex` to
-            # `neighbor_vertex`.
+            demo_log.trace(
+                f"Step {step}: inspecting matrix[{current_idx}]"
+                f"[{neighbor_idx}] ({current_vertex!r} -> "
+                f"{neighbor_vertex!r}, weight={weight})."
+            )
             if weight == 0:
                 demo_log.trace(
-                    f"Skipping column {neighbor_idx} ({neighbor_vertex}): "
-                    "no edge (weight 0)"
+                    f"Step {step}: skipping col {neighbor_idx} "
+                    f"({neighbor_vertex!r}): no edge."
                 )
                 continue
-
             if visited[neighbor_idx]:
                 demo_log.trace(
-                    f"Skipping edge {current_vertex} -> {neighbor_vertex} "
-                    f"(weight {weight}): already visited"
+                    f"Step {step}: skipping {neighbor_vertex!r}: "
+                    "already visited."
                 )
                 continue
-
             visited[neighbor_idx] = True
             queue.append(neighbor_idx)
-            demo_log.trace(
-                f"Enqueued {neighbor_vertex} (index {neighbor_idx}) via edge "
-                f"from {current_vertex} (weight {weight})"
+            demo_log.debug(
+                f"Step {step}: enqueued {neighbor_vertex!r} "
+                f"(idx={neighbor_idx}, weight={weight}, "
+                f"queue={[vertices[i] for i in queue]!r})."
             )
-
-    visited_count = sum(visited)
     demo_log.info(
-        f"Completed adjacency-matrix BFS: visited {visited_count}/"
-        f"{num_vertices} vertex/vertices in {step} step(s)"
+        f"Completed adjacency-matrix BFS: visited {len(order)}/"
+        f"{num_vertices} vertex/vertices in {step} step(s)."
     )
+    return order
 
 
 def _main() -> None:
+    """Run the BFS demo and print graph representations with Rich."""
     grid: Grid = _examples.SMALL_GRID
     adj_list: AdjacencyList[Coord] = _examples.SMALL_ADJ
     vertices, adj_matrix = _examples.SMALL_MATRIX
     start: Coord = (0, 0)
-
     console = Console()
-    print_grid(grid, console)
 
-    grid_traversal_bfs(grid=grid, start=start)
+    print_grid(grid, console)
+    grid_order = _grid_traversal_bfs_demo(grid=grid, start=start)
+    assert grid_order == grid_traversal_bfs(grid, start)
+    console.print({"grid_bfs_order": grid_order})
+
     print_adjacency_list(adj_list, console)
-    adj_list_order = adjacency_list_traversal_bfs(adj=adj_list, start=start)
+    adj_list_order = _adjacency_list_traversal_bfs_demo(adj_list, start)
+    assert adj_list_order == adjacency_list_traversal_bfs(adj_list, start)
     print_traversal_tree(
         adj_list, start, adj_list_order, title="BFS", console=console
     )
-    adjacency_matrix_traversal_bfs(
-        vertices=vertices, matrix=adj_matrix, start=start
+
+    print_adjacency_matrix(vertices, adj_matrix, console)
+    matrix_order = _adjacency_matrix_traversal_bfs_demo(
+        vertices, adj_matrix, start
     )
+    assert matrix_order == adjacency_matrix_traversal_bfs(
+        vertices, adj_matrix, start
+    )
+    console.print({"matrix_bfs_order": matrix_order})
 
 
 if __name__ == "__main__":

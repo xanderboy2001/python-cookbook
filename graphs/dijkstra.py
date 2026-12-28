@@ -30,7 +30,8 @@ def dijkstra[V: Hashable](
         from `start`.
 
     Raises:
-        ValueError: TODO: Raise if `start` is missing or an edge weight is < 0
+        ValueError: If `start` is not in `graph` or any traversed edge has a
+            negative weight.
     """
     demo_log.info(
         f"Starting Dijkstra shortest-path search from {start!r} across "

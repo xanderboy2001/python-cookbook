@@ -210,13 +210,13 @@ graph TD
 | 9 | I | | | A, B, C, D, E, F, G, H, I |
 
 ```python
-from collections import deue
+from collections import deque
 
 
 def bfs(graph: dict[str, list[str]], start: str) -> list[str]:
     visited: set[str] = {start}
     queue: deque[str] = deque([start])
-    other: list[str] = []
+    order: list[str] = []
 
     while queue:
         node = queue.popleft()
@@ -274,7 +274,7 @@ Reusable Implementation: [dfs.py](../../graphs/dfs.py)
 | Algorithm | Data Structure | Traversal Order | Memory Characteristics | Typical Use Cases |
 | --- | --- | --- | --- | --- |
 | BFS | Queue (`collections.deque`) | Level-order (breadth-first) | $O(V)$ for `visited` + queue; widest frontier uses the most memory | Shortest path in unweighted graphs, nearest neighbor search |
-| DFS | Call stack or explicit stack | Brand-first (depth-first) | $O(V)$ for `visited` + recursion/stack depth; deep paths can risk recursion limits | Cycle detection, topological sort, connected components, backtracking |
+| DFS | Call stack or explicit stack | Branch-first (depth-first) | $O(V)$ for `visited` + recursion/stack depth; deep paths can risk recursion limits | Cycle detection, topological sort, connected components, backtracking |
 | Dijkstra | | | | |
 
 ## See Also

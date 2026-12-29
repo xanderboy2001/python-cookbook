@@ -2,9 +2,10 @@
 
 ## Dijkstra's Algorithm
 
-- [ ] Create a weighted example graph (inline demo exists in `graphs/dijkstra.py`; shared fixture pending)
+- [x] Create a weighted example graph (inline demo exists in `graphs/dijkstra.py`; shared fixture pending)
 - [x] Implement the iterative form
-- [ ] Complete the concepts document section and comparison table row
+- [x] Complete the concepts document section and comparison table row
+- [x] Implement copy-pastable form
 
 ## More Graph Algorithms
 

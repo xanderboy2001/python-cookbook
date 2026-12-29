@@ -1,4 +1,39 @@
-"""Find shortest distances from one node using Dijkstra's algorithm."""
+"""Find shortest distances from one node using Dijkstra's algorithm.
+
+Meta:
+    Topic: graphs
+    Pattern: shortest-path
+    Complexity: Time O((V + E) log V), Space O(V + E)
+    Stability: core-copyable
+
+Summary:
+    Iterative Dijkstra over a weighted adjacency list, using a binary heap.
+    The closest unsettled vertex is settled next, and its outgoing edges are
+    relaxed. Outdated heap entries are skipped when popped.
+
+Complexity:
+    Time: O((V + E) log V)
+    Space: O(V + E)
+
+When to use:
+    - Shortest paths from one source when edge weights are non-negative.
+    - Prefer BFS when unweighted, or Bellman-Ford with negative weights.
+
+Invariants / assumptions:
+    - Edge weights are zero or greater.
+    - A settled vertex already has its final shortest distance.
+
+Edge cases:
+    - Unreachable vertices are absent from the returned distances.
+    - Vertices with no outgoing edges may be omitted as graph keys.
+    - A negative weight raises only if its edge is traversed.
+
+Adapting:
+    - Record each vertex's predecessor during relaxation to rebuild paths.
+
+Usage:
+    mise run play:trace graphs/dijkstra.py
+"""
 
 import heapq
 from collections.abc import Hashable

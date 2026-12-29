@@ -267,7 +267,33 @@ Reusable Implementation: [dfs.py](../../graphs/dfs.py)
 
 ### Dijkstra's Algorithm
 
-<!-- Some explanation -->
+Dijkstra finds the shortest distance from one start vertex to every reachable vertex in a weighted graph. It keeps
+the best distance found so far to each vertex, and always settles the closest unsettled one next. It then *relaxes*
+that vertex's edges, updating any neighbor that is now cheaper to reach. Edge weights must not be negative, because a
+settled distance is never revisited.
+
+```mermaid
+graph LR
+  A -->|4| B
+  A -->|1| C
+  C -->|2| B
+  B -->|1| D
+  C -->|5| D
+```
+
+| Step | Popped | Distances after step | Heap after step |
+| :-: | :-: | --- | --- |
+| 0 | | A=0 | (0, A) |
+| 1 | (0, A) | A=0, B=4, C=1 | (1, C), (4, B) |
+| 2 | (1, C) | A=0, B=3, C=1, D=6 | (3, B), (4, B), (6, D) |
+| 3 | (3, B) | A=0, B=3, C=1, D=4 | (4, B), (4, D), (6, D) |
+| 4 | (4, B), stale | *unchanged* | (4, D), (6, D) |
+| 5 | (4, D) | *unchanged* | (6, D) |
+| 6 | (6, D), *stale* | *unchanged* | *empty* |
+
+**Use it for:** cheapest routes, such as road distances or network link costs.
+
+Reusable Implementation: [dijkstra.py](../../graphs/dijkstra.py)
 
 ### Algorithms Comparison
 
@@ -275,7 +301,7 @@ Reusable Implementation: [dfs.py](../../graphs/dfs.py)
 | --- | --- | --- | --- | --- |
 | BFS | Queue (`collections.deque`) | Level-order (breadth-first) | $O(V)$ for `visited` + queue; widest frontier uses the most memory | Shortest path in unweighted graphs, nearest neighbor search |
 | DFS | Call stack or explicit stack | Branch-first (depth-first) | $O(V)$ for `visited` + recursion/stack depth; deep paths can risk recursion limits | Cycle detection, topological sort, connected components, backtracking |
-| Dijkstra | | | | |
+| Dijkstra | Priority queue (`heapq`) | Closest vertex first | $O(V + E)$ for distances and heap | Shortest paths with non-negative weights, routing |
 
 ## See Also
 

@@ -49,7 +49,7 @@ type Coord = tuple[int, int]
 type AdjacencyList[V: Hashable] = dict[V, list[V]]
 
 # Generic weighted graph mapping each vertex V to (neighbor, weight) pairs.
-type WeightedGraph[V: Hashable] = dict[V, list[tuple[V, int | float]]]
+type WeightedGraph[V: Hashable] = dict[V, list[tuple[V, int]]]
 
 # Generic adjacency matrix represented as a 2D list of integer entries.
 type AdjacencyMatrix = list[list[int]]

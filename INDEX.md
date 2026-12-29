@@ -14,7 +14,7 @@
 | &nbsp;&nbsp;↳ [`adjacency_list_traversal_dfs_recursive()`](graphs/dfs.py#L58) | core | O(V + E) / O(V) | Traverse an adjacency list depth-first from `node`. |
 | &nbsp;&nbsp;↳ [`adjacency_list_traversal_dfs_iterative()`](graphs/dfs.py#L97) | core | O(V + E) / O(V + E) | Traverse an adjacency list depth-first using an explicit stack. |
 | **[dijkstra.py](graphs/dijkstra.py)** | shortest-path | O((V + E) log V) / O(V + E) | Find shortest distances from one node using Dijkstra's algorithm. |
-| &nbsp;&nbsp;↳ [`dijkstra()`](graphs/dijkstra.py#L54) | core | - | Compute shortest distances from `start` to reachable vertices. |
+| &nbsp;&nbsp;↳ [`dijkstra()`](graphs/dijkstra.py#L58) | core | O((V + E) log V) / O(V + E) | Compute shortest distances from `start` to reachable vertices. |
 | **[representation.py](graphs/representation.py)** | - | - | Convert a character grid into adjacency list and matrix representations. |
 | &nbsp;&nbsp;↳ [`build_grid_from_string()`](graphs/representation.py#L61) | core | - | Build a 2D array of single characters from a raw string. |
 | &nbsp;&nbsp;↳ [`build_grid_from_string_concise()`](graphs/representation.py#L92) | core | - | Build a 2D array of single characters from a raw string,... |

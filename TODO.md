@@ -4,7 +4,6 @@
 
 - [ ] Create a weighted example graph (inline demo exists in `graphs/dijkstra.py`; shared fixture pending)
 - [x] Implement the iterative form
-- [ ] Implement the recursive form
 - [ ] Complete the concepts document section and comparison table row
 
 ## More Graph Algorithms

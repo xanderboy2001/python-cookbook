@@ -6,6 +6,7 @@ from collections.abc import Hashable
 from rich.console import Console
 
 from _shared import demo_log
+from graphs import _examples
 from graphs.representation import (
     WeightedGraph,
     print_adjacency_list,
@@ -88,12 +89,7 @@ def dijkstra[V: Hashable](
 
 def _main() -> None:
     """Run the Dijkstra demo and print graph representations with Rich."""
-    example: WeightedGraph[str] = {
-        "A": [("B", 4), ("C", 1)],
-        "B": [("D", 1)],
-        "C": [("B", 2), ("D", 5)],
-        "D": [],
-    }
+    example: WeightedGraph[str] = _examples.SMALL_WEIGHTED
     console = Console()
     demo_log.info("Preparing weighted graph representations.", pause=True)
     print_weighted_graph(example, console)

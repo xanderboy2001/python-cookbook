@@ -5,6 +5,7 @@ from graphs.representation import (
     AdjacencyMatrix,
     Coord,
     Grid,
+    WeightedGraph,
     build_grid_from_string,
     grid_to_adjacency_list,
     grid_to_adjacency_matrix,
@@ -123,6 +124,24 @@ LABYRINTH_MATRIX: MatrixBundle = grid_to_adjacency_matrix(
 )
 SINGLE_ROW_MATRIX: MatrixBundle = grid_to_adjacency_matrix(SINGLE_ROW_GRID)
 SINGLE_COL_MATRIX: MatrixBundle = grid_to_adjacency_matrix(SINGLE_COL_GRID)
+
+# --- Weighted graphs (vertex -> (neighbor, weight) pairs) ---
+# The direct edge A -> B costs more than the detour through C.
+SMALL_WEIGHTED: WeightedGraph[str] = {
+    "A": [("B", 4), ("C", 1)],
+    "B": [("D", 1)],
+    "C": [("B", 2), ("D", 5)],
+    "D": [],
+}
+# Has a distance tie (B and C) and a vertex unreachable from A (F).
+MEDIUM_WEIGHTED: WeightedGraph[str] = {
+    "A": [("B", 2), ("C", 2)],
+    "B": [("D", 3)],
+    "C": [("D", 1), ("E", 7)],
+    "D": [("E", 2)],
+    "E": [],
+    "F": [("A", 1)],
+}
 
 
 def adjacency_list_by_label(

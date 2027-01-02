@@ -92,7 +92,7 @@ specifiers = ["0.25.0"]
 version = "0.27"
 backend = "pypi:validate-pyproject"
 specifiers = ["0.27"]
-uv = { path = ".mise/locks/pypi-validate-pyproject/0.27~4f614bae", digest = "sha256:7a02d0098017d76ba94d5d892435b775e1d9867b32c961624440fb4318ca83d3" }
+uv = { path = ".mise/locks/pypi-validate-pyproject/0.27~4f614bae", digest = "sha256:6021bd46606b72b617a47f1ea862f9f1691fb67cafeba2ea56182aa09619a581" }
 
 [tools."pypi:validate-pyproject".options]
 extras = "all,store"
